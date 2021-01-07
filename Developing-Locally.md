@@ -10,6 +10,14 @@
 3. It is recommended to use a package manager to install other prerequisites.  The following directions will assume [Homebrew](https://brew.sh) has been installed, but alternative methods could be used.
 4. Install prerequisites ```brew install cmake autoconf automake libtool libpng gfortran pkg-config clang-format```
 
+### Ubuntu
+1. Using the terminal, install the required prerequisites
+ 
+ ```bash
+ sudo apt-get update
+ sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format
+ ```
+
 ## Install PETSc
 The framework requires that PETSc be configured and build with certain options.  Detailed instructions for installing PETSc are available at [https://www.mcs.anl.gov/petsc/documentation/installation.html](https://www.mcs.anl.gov/petsc/documentation/installation.html), but an abbreviated guide is provided for convenience.
 
