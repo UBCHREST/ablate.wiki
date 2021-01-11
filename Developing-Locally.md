@@ -11,11 +11,23 @@
 4. Install prerequisites ```brew install cmake autoconf automake libtool libpng gfortran pkg-config clang-format```
 
 ### Ubuntu
-1. Using the terminal, install the required prerequisites
+Using the terminal, install the required prerequisites
  
  ```bash
  sudo apt-get update
- sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format
+ sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config
+ ```
+
+### Windows
+It is recommended that development on Windows uses the [Windows Subsystem for Linux 2 (WSL2)](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+
+1. Follow Microsoft's instructions for installing [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and Ubuntu.
+2. Open the Ubuntu Terminal window.  The news [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) can be used to access Ubuntu.
+3. Using the terminal, install the required prerequisites
+ 
+ ```bash
+ sudo apt-get update
+ sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config
  ```
 
 ## Install PETSc
@@ -60,7 +72,7 @@ The framework requires that PETSc be configured and build with certain options. 
 ## Configuring CLion
 CLion is a C/C++ IDE that uses cmake files for configuration. These directions outline the steps to running the framework with CLion.
 
-1. Download and Install [CLion](https://www.jetbrains.com/clion/)
+1. Download and Install [CLion](https://www.jetbrains.com/clion/). For Windows users, follow the [CLion/WSL Instructions](https://www.jetbrains.com/help/clion/how-to-use-wsl-development-environment-in-clion.html) from JetBrains to setup CLion to work with WSL.
 2. Open CLion and select *Get From VCS* from the welcome window.
 3. Select Git from the *Version Control* drop down and enter the repository url.  It is recommend that you clone your forked version of the repository as outlined in this [guide](https://gist.github.com/Chaser324/ce0505fbed06b947d962).
 4. Build and run all tests using the *All CTest* configuration.
