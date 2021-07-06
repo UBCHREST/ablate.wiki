@@ -11,3 +11,9 @@ PETSc cannot seem to find libpng.  You must specify its location.  If installed 
 ```bash
 ./configure --with-fc=gfortran  --download-mpich --download-fblaslapack  --download-mpich --download-fblaslapack --download-ctetgen   --download-egads --download-fftw --download-hdf5 --download-metis          --download-ml --download-mumps --download-netcdf --download-p4est           --download-parmetis --download-pnetcdf --download-scalapack           --download-slepc --download-suitesparse --download-superlu_dist           --download-triangle --with-slepc --download-zlib --with-libpng-dir=/opt/homebrew/Cellar/libpng/1.6.37 --download-tchem 
 ```
+
+The latest toolkit cannot find .  A temporary fix for this is to specify the library path directly in ablate/ablateCore/CMakeLists.txt by replacing line 7 with.
+
+```Cmake
+target_link_directories(ablateCore PUBLIC ${PETSc_LIBRARY_DIRS} /opt/homebrew/Cellar/gcc/11.1.0_1/lib/gcc/11)
+```
