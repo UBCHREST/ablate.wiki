@@ -4,6 +4,7 @@ Links:
 * [ABLATE Documentation ](https://ubchrest.github.io/ablate/)
 * [Open Issues](https://github.com/UBCHREST/ablate/issues)
 * [Local Development Notes](Local-Development-Notes)
+* [CCR Development Notes](CCR-Development-Notes)
 
 ### 2021/07/05 PETSc Branch
 There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.
