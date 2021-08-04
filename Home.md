@@ -15,10 +15,10 @@ git checkout release
 
 ### 2021/08/04 TChem Configure
 
+To temporary fix the TChem configure issues replace config/BuildSystem/config/packages/tchem.py with the following updated script. 
 
 ```python
 import config.package
-To temporary fix the TChem configure issues replace config/BuildSystem/config/packages/tchem.py with the following updated script. 
 class Configure(config.package.Package):
   def __init__(self, framework):
     config.package.Package.__init__(self, framework)
