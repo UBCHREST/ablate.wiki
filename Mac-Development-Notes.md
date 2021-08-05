@@ -17,3 +17,7 @@ The latest toolkit cannot find libgcc_s.1.1.dylib.  A temporary fix for this is 
 ```Cmake
 target_link_directories(ablateCore PUBLIC ${PETSc_LIBRARY_DIRS} /opt/homebrew/Cellar/gcc/11.1.0_1/lib/gcc/11)
 ```
+or depending upon gcc version
+```Cmake
+target_link_directories(ablateCore PUBLIC ${PETSc_LIBRARY_DIRS} /opt/homebrew/Cellar/gcc/11.2.0/lib/gcc/11/)
+```
