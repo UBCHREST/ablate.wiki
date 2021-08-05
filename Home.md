@@ -3,7 +3,7 @@ The ABLATE development wiki is a source for user provided notes, hints, and work
 Links:
 * [ABLATE Documentation ](https://ubchrest.github.io/ablate/)
 * [Open Issues](https://github.com/UBCHREST/ablate/issues)
-* [Local Development Notes](Local-Development-Notes)
+* [Mac Development Notes](Mac-Development-Notes)
 * [CCR Development Notes](CCR-Development-Notes)
 
 ### 2021/07/05 PETSc Branch
