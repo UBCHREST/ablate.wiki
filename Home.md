@@ -19,6 +19,7 @@ To temporary fix the TChem configure issues replace `config/BuildSystem/config/p
 
 ```python
 import config.package
+
 class Configure(config.package.Package):
   def __init__(self, framework):
     config.package.Package.__init__(self, framework)
@@ -52,17 +53,19 @@ class Configure(config.package.Package):
       self.pushLanguage('Cxx')
       args.append('CXX="'+self.getCompiler()+'"')
       args.append('CXXFLAGS="'+self.updatePackageCxxFlags(self.getCompilerFlags())+'"')
-      self.popLanguage()    
+      self.popLanguage()
+    
+    args = ' '.join(args)
 
     conffile = os.path.join(self.packageDir, self.package)
     fd = open(conffile, 'w')
-    fd.write(' '.join(args))
+    fd.write(args)
     fd.close()
 
     if self.installNeeded(conffile):
       try:
         self.logPrintBox('Configuring TChem')
-        output1,err1,ret1  = config.package.Package.executeShellCommandSeq(['./configure'] + args, cwd=self.packageDir, timeout=300, log = self.log)
+        output1,err1,ret1  = config.package.Package.executeShellCommand('cd '+self.packageDir+' && ./configure '+args, timeout=300, log = self.log)
       except RuntimeError as e:
         raise RuntimeError('Error running configure on TChem: '+str(e))
       try:
@@ -73,5 +76,6 @@ class Configure(config.package.Package):
         raise RuntimeError('Error running make on TChem: '+str(e))
       self.postInstall(output1+err1+output2+err2,'tchem')
     return self.installDir
+
 
 ```
