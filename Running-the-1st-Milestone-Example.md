@@ -3,7 +3,6 @@ This is a document that describes on the run the 1St Milestone example on CCR.  
 ```yaml
 ---
 environment:
-  title: _3dSlabBurner
   tagDirectory: false
 arguments: 
   automaticTimeStepCalculator: off
@@ -13,14 +12,14 @@ timestepper:
   arguments:
     ts_type: rk
     ts_max_time: 1
-    ts_max_steps: 1000000
+    ts_max_steps: 25
     ts_dt: 1.0e-06
     ts_adapt_monitor: ""
 flow: !ablate::flow::ReactingCompressibleFlow
   name: flowField
   mesh: !ablate::mesh::FileMesh
     name: slabBurner
-    path: ../geom/slabMotor.3D.msh
+    path: https://raw.githubusercontent.com/mmcgurn/ablateInputs/main/geom/slabMotor.3D.msh
     options:
       dm_refine: 3
   options:
@@ -32,8 +31,8 @@ flow: !ablate::flow::ReactingCompressibleFlow
   parameters:
     cfl: 0.5
   eos: !ablate::eos::TChem  &eos 
-    mechFile: ../mechanisms/grimech30.mech.dat
-    thermoFile: ../mechanisms/grimech30.thermo.dat
+    mechFile: https://raw.githubusercontent.com/mmcgurn/ablateInputs/main/mechanisms/grimech30.mech.dat
+    thermoFile: https://raw.githubusercontent.com/mmcgurn/ablateInputs/main/mechanisms/grimech30.thermo.dat
   transport: !ablate::eos::transport::Sutherland
     eos: *eos
   fluxCalculator: !ablate::flow::fluxCalculator::AusmpUp
@@ -43,22 +42,16 @@ flow: !ablate::flow::ReactingCompressibleFlow
       &eulerFlowFieldState
       state: &flowFieldState
         eos: *eos
-        temperature: 
-          !ablate::mathFunctions::LinearTable
-          file: initConditionsEquilibrium.csv
-          independent: "s"
-          dependent: ["T"]
-          mappingFunction: &mappingFunction  "sqrt((x-.01)^2 + (y-.01)^2 + (z-.00)^2) > 0.0085 ? 0.0 : 0.0" 
+        temperature: 300.0
         pressure: 101325
         velocity: "0.0, 0.0, 0.0"
-        massFractions:
-          fieldName: massFractions
-          field:
-            !ablate::mathFunctions::LinearTable
-            file: initConditionsEquilibrium.csv
-            independent: "s"
-            dependent: ['H2', 'H', 'O', 'O2', 'OH', 'H2O', 'HO2', 'H2O2', 'C', 'CH', 'CH2', 'CH2(S)', 'CH3', 'CH4', 'CO', 'CO2', 'HCO', 'CH2O', 'CH2OH', 'CH3O', 'CH3OH', 'C2H', 'C2H2', 'C2H3', 'C2H4', 'C2H5', 'C2H6', 'HCCO', 'CH2CO', 'HCCOH', 'N', 'NH', 'NH2', 'NH3', 'NNH', 'NO', 'NO2', 'N2O', 'HNO', 'CN', 'HCN', 'H2CN', 'HCNN', 'HCNO', 'HOCN', 'HNCO', 'NCO', 'N2', 'AR', 'C3H7', 'C3H8', 'CH2CHO', 'CH3CHO']
-            mappingFunction: *mappingFunction 
+        massFractions: !ablate::flow::fieldFunctions::MassFractions
+          eos: *eos
+          values: 
+            - fieldName: N2
+              field: 0.769306931
+            - fieldName: O2
+              field: 0.230693069
     - !ablate::flow::fieldFunctions::DensityMassFractions
       &densityYiFlowFieldState
       state: *flowFieldState       
@@ -153,7 +146,7 @@ flow: !ablate::flow::ReactingCompressibleFlow
       interval: 100
 ```
 
-The following is an example script illustrating how to call ABLATE and pass in the input file.  An example of overwriting inputs is shown where full details are on [ablate.dev](https://ablate.dev/content/parser/RunningSimulations.html#running-ablate-from-the-command-line).
+The following is an example script illustrating how to call ABLATE and pass in the input file. You will need to follow the steps outlined in (ablate.dev CCR notes)[https://ablate.dev/content/development/Developing-on-CCR.html#notes] to setup the CHREST modules and be a member of CCR CHREST project. An example of overwriting inputs is shown where full details are on [ablate.dev](https://ablate.dev/content/parser/RunningSimulations.html#running-ablate-from-the-command-line).
 
 ```bash
 #!/bin/sh
@@ -161,7 +154,7 @@ The following is an example script illustrating how to call ABLATE and pass in t
 #SBATCH --time=72:00:00
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=2
-#SBATCH --mem=64000
+#SBATCH --mem=3000
 #SBATCH --job-name="ablate"
 #SBATCH --mail-user=YOUREMAIL@buffalo.edu
 #SBATCH --mail-type=END
@@ -175,6 +168,7 @@ echo "SLURMTMPDIR="$SLURMTMPDIR
 echo "working directory = "$SLURM_SUBMIT_DIR
 
 # Load the required modules
+module load chrest/release 
 module load ablate/release
 
 # The initial srun will trigger the SLURM prologue on the compute nodes.
