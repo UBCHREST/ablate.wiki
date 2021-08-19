@@ -146,7 +146,7 @@ flow: !ablate::flow::ReactingCompressibleFlow
       interval: 100
 ```
 
-The following is an example script illustrating how to call ABLATE and pass in the input file. You will need to follow the steps outlined in (ablate.dev CCR notes)[https://ablate.dev/content/development/Developing-on-CCR.html#notes] to setup the CHREST modules and be a member of CCR CHREST project. An example of overwriting inputs is shown where full details are on [ablate.dev](https://ablate.dev/content/parser/RunningSimulations.html#running-ablate-from-the-command-line).
+The following is an example script illustrating how to call ABLATE and pass in the input file. You will need to follow the steps outlined in [ablate.dev CCR notes](https://ablate.dev/content/development/Developing-on-CCR.html#notes) to setup the CHREST modules and be a member of CCR CHREST project. An example of overwriting inputs is shown where full details are on [ablate.dev](https://ablate.dev/content/parser/RunningSimulations.html#running-ablate-from-the-command-line).
 
 ```bash
 #!/bin/sh
