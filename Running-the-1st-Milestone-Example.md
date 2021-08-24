@@ -185,6 +185,6 @@ export TEST_MPI_COMMAND=srun
 echo "current directory ="$PWD
 
 # Run ablate with the input file
-srun -n $SLURM_NPROCS  ablate --input input.yaml  -yaml::environment::title ablate_$SLURM_JOBID -yaml::flow::mesh::options::dm_refine 4
+srun -n $SLURM_NPROCS  ablate --input input.yaml  -yaml::environment::title ablate_$SLURM_JOBID -yaml::flow::name uniqueFlowName -yaml::flow::mesh::options::dm_refine 4
 
 ```
