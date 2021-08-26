@@ -169,7 +169,6 @@ echo "working directory = "$SLURM_SUBMIT_DIR
 
 # Load the required modules
 module load chrest/release 
-module load ablate/release
 
 # The initial srun will trigger the SLURM prologue on the compute nodes.
 NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
