@@ -1,5 +1,6 @@
-### 2021/07/05 PETSc Branch
-There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.
+### ~~2021/07/05 PETSc Branch~~
+ABLATE is now built against the latest main branch of PETSc.
+~~There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.~~
 
 ```bash
 git checkout release
