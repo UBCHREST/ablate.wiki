@@ -6,16 +6,25 @@ Links:
 * [Mac Development Notes](Mac-Development-Notes)
 * [CCR Development Notes](CCR-Development-Notes)
 
-### 2021/07/05 PETSc Branch
-There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.
+
+***
+
+### ~~2021/07/05 PETSc Branch~~
+ABLATE is now being built and tested against the latest PETSc main branch.  Check [The install directions for the latest tested commit.](https://ablate.dev/content/development/InstallingPETSc.html#install-petsc)
+
+~~There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.~~
 
 ```bash
 git checkout release
 ```
 
-### 2021/08/04 TChem Configure
 
-To temporary fix the TChem configure issues replace `config/BuildSystem/config/packages/tchem.py` with the following updated script. 
+***
+
+### ~~2021/08/04 TChem Configure~~
+
+This TChem fix is no longer required.
+~~To temporary fix the TChem configure issues replace `config/BuildSystem/config/packages/tchem.py` with the following updated script.~~ 
 
 ```python
 import config.package
