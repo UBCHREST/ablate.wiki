@@ -1,3 +1,12 @@
+### 2021/10/27 Configuration Script for M1
+The following scripts work on Apple M1 processors for macOS Monterery
+
+```bash
+./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng --download-tchem --download-opencascade
+
+./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng --download-tchem --download-opencascade
+```
+
 ### ~~2021/07/05 PETSc Branch~~
 ABLATE is now built against the latest main branch of PETSc.
 ~~There is currently an incompatibility between the main PETSc branch and ABLATE.  For now you must checkout the the release branch of PETSc before configuring/building.~~
