@@ -25,7 +25,7 @@ PETSc cannot seem to find libpng.  You must specify its location.  If installed 
 The latest toolkit cannot find libgcc_s.1.1.dylib.  A temporary fix for this is to specify the library path directly in ablate/CMakeLists.txt by adding one of the following to the end.
 
 ```Cmake
-target_link_directories(ablateCore PUBLIC /opt/homebrew/Cellar/gcc/11.1.0_1/lib/gcc/11)
+target_link_directories(ablateCore PUBLIC /opt/homebrew/Cellar/gcc/11.2.0_3/lib/gcc/11)
 ```
 or depending upon gcc version
 ```Cmake
