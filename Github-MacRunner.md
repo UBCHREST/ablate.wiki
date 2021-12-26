@@ -20,14 +20,4 @@ docker run -d --restart always --name github-runner \
   -v /var/run/docker.sock:/var/run/docker.sock \
   --platform linux/arm64 \
   myoung34/github-runner:latest
-
-docker run -d --restart always --name github-runner \
-  -e RUNNER_NAME_PREFIX="chrest-runner" \
-  -e RUNNER_TOKEN="ADD-RUNNER-TOKEN" \
-  -e RUNNER_SCOPE="org" \
-  -e ORG_NAME="UBCHREST" \
-  -e LABELS="x64" \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  --platform linux/amd64 \
-  myoung34/github-runner:latest
 ```  
