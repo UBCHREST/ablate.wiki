@@ -2,9 +2,9 @@
 The following scripts work on Apple M1 processors for macOS Monterery
 
 ```bash
-./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng --download-tchem --download-opencascade
+./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng  --download-tchem=https://github.com/UBCHREST/tchemv1.git --download-tchem-commit=5877d14 --download-opencascade
 
-./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng --download-tchem --download-opencascade
+./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-ctetgen       --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-netcdf --download-p4est       --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist       --download-triangle --with-slepc --download-zlib  --download-libpng  --download-tchem=https://github.com/UBCHREST/tchemv1.git --download-tchem-commit=5877d14  --download-opencascade
 ```
 
 ### ~~2021/07/05 PETSc Branch~~
