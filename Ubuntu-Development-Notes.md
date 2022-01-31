@@ -6,7 +6,8 @@ Ubuntu 20.04 LTS has CMake 3.16.3 and PETSc requires CMake 3.18 or newer. The la
 
 Then, create a dummy package so that the dependencies in apt are satisfied. (In other words, so that apt thinks you have CMake installed.) You can create a template equivs file with `equivs-control cmake.ctl` (per [this tutorial](https://shallowsky.com/blog/linux/install/blocking-deb-dependencies.html)). Then modify the file to state the following:
 
-```Section: misc
+```
+Section: misc
 Priority: optional
 Standards-Version: 3.9.2
 
@@ -19,20 +20,23 @@ Description: cmake dummy package
 
 Then this can be built into a deb file and installed:
 
-```equivs-build cmake.ctl
+```
+equivs-build cmake.ctl
 sudo dpkg -i cmake-dummy_3.22.2_all.deb
 ```
 
 Extract the CMake archive to `/usr/local/stow/`. Then CMake can be installed (modifying the CMake version number in the directory name as appropriate) via:
 
-```sudo mv -v cmake-3.22.2-linux-x86_64/ /usr/local/stow/
+```
+sudo mv -v cmake-3.22.2-linux-x86_64/ /usr/local/stow/
 cd /usr/local/stow/
 sudo stow cmake-3.22.2-linux-x86_64/
 ```
 
 If you want to uninstall this version of CMake you can run the following:
 
-```cd /usr/local/stow/
+```
+cd /usr/local/stow/
 sudo stow -D cmake-3.22.2-linux-x86_64/
 ```
 
@@ -42,7 +46,8 @@ You may run into a difficulty like this: For me (Ben Trettel), `/usr/local/man/`
 
 ### Compiling PETSc with Ubuntu packages for BLAS and LAPACK
 
-```sudo apt install libblas-dev liblapack-dev
+```
+sudo apt install libblas-dev liblapack-dev
 ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen \
    --download-egads --download-fftw --download-hdf5 --download-metis \
    --download-ml --download-mumps --download-netcdf --download-p4est \
