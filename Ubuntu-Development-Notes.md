@@ -33,7 +33,7 @@ sudo stow cmake-3.22.2-linux-x86_64/
 If you want to uninstall this version of CMake you can run the following:
 
 ```cd /usr/local/stow/
-sudo -D stow cmake-3.22.2-linux-x86_64/
+sudo stow -D cmake-3.22.2-linux-x86_64/
 ```
 
 The `cmake-3.22.2-linux-x86_64/` directory will remain in `/usr/local/stow/` but the symlinks to `/usr/local/bin/` and other places will be removed.
@@ -43,12 +43,13 @@ You may run into a difficulty like this: For me (Ben Trettel), `/usr/local/man/`
 ### Compiling PETSc with Ubuntu packages for BLAS and LAPACK
 
 ```sudo apt install libblas-dev liblapack-dev
-./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen --download-egads \
-   --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps \
-   --download-netcdf --download-p4est --download-parmetis --download-pnetcdf \
-   --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist \
-   --download-triangle --with-slepc --download-zlib --with-libpng --download-tchem \
-   --download-opencascade \
+./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen \
+   --download-egads --download-fftw --download-hdf5 --download-metis \
+   --download-ml --download-mumps --download-netcdf --download-p4est \
+   --download-parmetis --download-pnetcdf --download-scalapack \
+   --download-slepc --download-suitesparse --download-superlu_dist \
+   --download-triangle --with-slepc --download-zlib --with-libpng \
+   --download-tchem --download-opencascade \
    --with-blas-lib=/usr/lib/x86_64-linux-gnu/blas/libblas.a \
    --with-lapack-lib=/usr/lib/x86_64-linux-gnu/lapack/liblapack.a
 ```
