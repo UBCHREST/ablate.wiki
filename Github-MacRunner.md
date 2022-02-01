@@ -13,7 +13,7 @@ The setup required to run a Mac as a GitHub runner for CHREST
 ```bash
 docker run -d --restart always --name github-runner \
   -e RUNNER_NAME_PREFIX="chrest-runner" \
-  -e RUNNER_TOKEN="ADD-RUNNER-TOKEN" \
+  -e ACCESS_TOKEN="ADD-ACCESS_TOKEN" \
   -e RUNNER_SCOPE="org" \
   -e ORG_NAME="UBCHREST" \
   -e LABELS="arm64" \
@@ -21,3 +21,4 @@ docker run -d --restart always --name github-runner \
   --platform linux/arm64 \
   myoung34/github-runner:latest
 ```  
+See [Create GitHub personal access token](https://github.com/myoung34/docker-github-actions-runner#create-github-personal-access-token) for creating a PAT.
