@@ -22,7 +22,7 @@ Then this can be built into a deb file and installed:
 
 ```
 equivs-build cmake.ctl
-sudo dpkg -i cmake-dummy_3.22.2_all.deb
+sudo dpkg -i cmake_3.22.2_all.deb
 ```
 
 Extract the CMake archive to `/usr/local/stow/`. Then CMake can be installed (modifying the CMake version number in the directory name as appropriate) via:
