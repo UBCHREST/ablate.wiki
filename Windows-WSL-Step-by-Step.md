@@ -4,21 +4,21 @@
 
 2. Applicable if using CLion with WSL toolchain (suggested). The version of CMake fetched by Ubuntu WSL's apt is no longer supported by CLion, nor does CLion support the latest version of CMake (3.22.2 as of 3/3/22).
 
-2 a. Download [cmake-3.21.5.tar.gz](https://github.com/UBCHREST/ablate/files/8178646/cmake-3.21.5.tar.gz) to the Windows download folder.
+* Download [cmake-3.21.5.tar.gz](https://github.com/UBCHREST/ablate/files/8178646/cmake-3.21.5.tar.gz) to the Windows download folder.
 
-2 b. Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/cmake-3.21.5.tar.gz home/<username>/`
+* Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/cmake-3.21.5.tar.gz home/<username>/`
 
-2 c. Extract the file: `tar -zxvf cmake-3.20.0.tar.gz`
+* Extract the file: `tar -zxvf cmake-3.20.0.tar.gz`
 
-2 d. Edit it's folder: `cd cmake-3.20.0`
+* Edit it's folder: `cd cmake-3.20.0`
 
-2 e. Compile and install, this may take some time: `./bootstrap`
+* Compile and install, this may take some time: `./bootstrap`
 
-2 f. Run when prompted: `make`
+* Run when prompted: `make`
 
-2 g. Run when prompted: `sudo make install`
+* Run when prompted: `sudo make install`
 
-2 h. Check which version of CMake is installed on WSL: `cmake --version`
+* Check which version of CMake is installed on WSL: `cmake --version`
 
 
 3. Once installed open the Ubuntu terminal and install perquisites as outlined in the Windows Section of [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).
