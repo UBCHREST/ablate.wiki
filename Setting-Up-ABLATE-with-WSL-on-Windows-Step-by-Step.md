@@ -48,7 +48,7 @@
 
 * When the configure completes, run as prompted: make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all
 
-* Run as prompted: `make PETSC_DIR=/home/owen/petsc PETSC_ARCH=arch-ablate-opt check`
+* Run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
 
 5. Update the the hidden file in the linux file system (~/.bashrc) to include the exports outlined in step 3 of the documentation. This will add the required environmental variables to the linux sub system.
