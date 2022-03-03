@@ -23,7 +23,7 @@
 
 3. Once installed open the Ubuntu terminal and install perquisites as outlined in the Windows Section of [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).
 
-3. 1. Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
+* Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
 
 `sudo apt-get install software-properties-common`
 
@@ -42,18 +42,20 @@
 
 4. In the Ubuntu terminal configure and built PETSc according to the [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).  This will build PETSc in the linux file system.
 
-4a. When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
+* When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
 
-4b. If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-opt`
+* If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-opt`
 
-4c. When the configure completes, run as prompted: make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all
+* When the configure completes, run as prompted: make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all
+
+* Run as prompted: `make PETSC_DIR=/home/owen/petsc PETSC_ARCH=arch-ablate-opt check`
 
 
 5. Update the the hidden file in the linux file system (~/.bashrc) to include the exports outlined in step 3 of the documentation. This will add the required environmental variables to the linux sub system.
 
-5a. In the home folder (~/), edit the `.bashrc` file: `sudo vim .bashrc`
+* In the home folder (~/), edit the `.bashrc` file: `sudo vim .bashrc`
 
-5b. Add the following lines to the `.bashrc`, being sure that the installation path is correctly identified:
+* Add the following lines to the `.bashrc`, being sure that the installation path is correctly identified:
 
 `export PETSC_DIR="/home/<username>/petsc"
 
