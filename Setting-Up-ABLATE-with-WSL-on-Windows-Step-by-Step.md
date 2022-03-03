@@ -57,13 +57,13 @@
 
 * Add the following lines to the `.bashrc`, being sure that the installation path is correctly identified:
 
-`export PETSC_DIR="/home/<username>/petsc"
+`export PETSC_DIR="/home/<username>/petsc"`
 
- export PETSC_ARCH="arch-ablate-opt"
+ `export PETSC_ARCH="arch-ablate-opt"`
 
- export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+ `export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"`
 
- export PATH="${/home/<username>/petsc}/${arch-ablate-opt}/bin:$PATH"`
+ `export PATH="${/home/<username>/petsc}/${arch-ablate-opt}/bin:$PATH"`
 
 
 6. ToBeContinued...
