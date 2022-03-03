@@ -61,9 +61,9 @@
 
  `export PETSC_ARCH="arch-ablate-opt"`
 
- `export PKG_CONFIG_PATH="${/home/<username>/petsc}/${arch-ablate-opt}/lib/pkgconfig:$PKG_CONFIG_PATH"`
+ `export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"`
 
- `export PATH="${/home/<username>/petsc}/${arch-ablate-opt}/bin:$PATH"`
+ `export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"`
 
 * Save and exit vim by hitting esc and enter: `:wq`
 
