@@ -23,7 +23,7 @@
 
 3. Once installed open the Ubuntu terminal and install perquisites as outlined in the Windows Section of [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).
 
-3a. Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
+3. 1. Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
 
 `sudo apt-get install software-properties-common`
 
