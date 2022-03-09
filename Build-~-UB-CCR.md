@@ -173,10 +173,8 @@ CCR uses SLURM for scheduling and therefore job scripts specify the job. Details
 ```bash
 #!/bin/sh
 #SBATCH --partition=debug --qos=debug
-#SBATCH --time=72:00:00
+#SBATCH --time=1:00:00
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=40
-#SBATCH --mem=192000
 #SBATCH --job-name="exampleAblate"
 #SBATCH --mail-user=USER@buffalo.edu
 #SBATCH --mail-type=END
