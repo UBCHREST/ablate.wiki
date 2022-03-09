@@ -171,7 +171,7 @@ CCR uses SLURM for scheduling and therefore job scripts specify the job. Details
  
 ##### Example Script to run ABLATE with input
 ```bash
-#!/bin/sh
+#!/bin/bash
 #SBATCH --partition=debug --qos=debug
 #SBATCH --time=1:00:00
 #SBATCH --nodes=1
@@ -188,7 +188,6 @@ echo "SLURMTMPDIR="$SLURMTMPDIR
 echo "working directory = "$SLURM_SUBMIT_DIR
 
 # Load the required PETSc module. Change to specific version is necessary
-module purge
 module load chrest/release
 
 # The initial srun will trigger the SLURM prologue on the compute nodes.
