@@ -52,12 +52,6 @@ Some packages in ABLATE require that [TensorFlow](https://www.tensorflow.org) be
 Once TensorFlow is installed ablate must be reconfigured using cmake with the ```TENSORFLOW_DIR=/path/to/tensor/flow``` option.  The directory should be the directory with the include and library directories.  This can be set as an environmental variable (.bashrc, .profile, .zshrc, .etc) or passed to cmake configure directly ```-DENSORFLOW_DIR=/path/to/tensor/flow```. 
 
 ## M1 Macs Notes
-PETSc cannot seem to find libpng.  You must specify its location.  If installed with HomeBrew follow this example.
-
-```bash
-./configure --with-fc=gfortran  --download-mpich --download-fblaslapack  --download-mpich --download-fblaslapack --download-ctetgen   --download-egads --download-fftw --download-hdf5 --download-metis          --download-ml --download-mumps --download-netcdf --download-p4est           --download-parmetis --download-pnetcdf --download-scalapack           --download-slepc --download-suitesparse --download-superlu_dist           --download-triangle --with-slepc --download-zlib --with-libpng-dir=/opt/homebrew/Cellar/libpng/1.6.37 --download-tchem 
-```
-
 The latest toolkit cannot find libgcc_s.1.1.dylib.  A temporary fix for this is to specify the library path directly in ablate/CMakeLists.txt by adding one of the following to the end.
 
 ```Cmake
