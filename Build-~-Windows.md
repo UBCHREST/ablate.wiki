@@ -1,3 +1,14 @@
+# Overview
+## Install System Specific Dependencies
+It is recommended that development on Windows uses the [Windows Subsystem for Linux 2 (WSL2)](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+1. Follow Microsoft's instructions for installing [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and Ubuntu.
+1. Open the Ubuntu Terminal window.  The [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) can be used to access Ubuntu.
+1. Using the terminal, install the required prerequisites
+    ```bash
+    sudo apt-get update
+    sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config
+    ```
+
 # WSL & Ablate Step-By-Step
 
 1. Install WSL Ubuntu following the directions provided by [Microsoft](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
@@ -21,7 +32,11 @@
 * Check which version of CMake is installed on WSL: `cmake --version`
 
 
-3. Once installed open the Ubuntu terminal and install perquisites as outlined in the Windows Section of [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).
+3. Once installed open the Ubuntu terminal and install perquisites as outlined.
+    ```bash
+    sudo apt-get update
+    sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config
+    ```
 
 * Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
 
@@ -40,7 +55,33 @@
 `sudo apt-get install tcl tcl-dev tk tk-dev`
 
 
-4. In the Ubuntu terminal configure and built PETSc according to the [ablate.dev documentation](https://ablate.dev/content/development/InstallingDependencies.html).  This will build PETSc in the linux file system.
+4. In the Ubuntu terminal configure and built PETSc. This will build PETSc in the linux file system.
+  - Configure PETSc with the following options from the petsc directory to build the debug configuration.   Run the following make command.
+       ```bash
+       # Configure debug PETSc
+       ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen \
+            --download-egads --download-fftw --download-hdf5 --download-metis \
+            --download-ml --download-mumps --download-netcdf --download-p4est \
+            --download-parmetis --download-pnetcdf --download-scalapack \
+            --download-slepc --download-suitesparse --download-superlu_dist \
+            --download-triangle --with-slepc --download-zlib --with-libpng --download-tchem --download-opencascade
+    
+       # Follow the on screen directions to make PETSc
+       ```
+
+  - Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
+       ```bash   
+       # Configure opt PETSc
+       ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen \
+            --download-egads --download-fftw --download-hdf5 --download-metis \
+            --download-ml --download-mumps --download-netcdf --download-p4est \
+            --download-parmetis --download-pnetcdf --download-scalapack \
+            --download-slepc --download-suitesparse --download-superlu_dist \
+            --download-triangle --with-slepc --download-zlib --with-libpng --download-tchem --download-opencascade --with-debugging=0 
+    
+       # Follow the on screen directions to make PETSc
+       ```
+
 
 * When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
 
