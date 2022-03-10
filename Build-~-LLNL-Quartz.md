@@ -32,13 +32,31 @@
   ```  
 
 5. Clone ABLATE
-   ```bash
-   cd ~/
-   # if using the latest main branch of ablate
-   git clone https://github.com/UBCHREST/ablate.git
+  ```bash
+  cd ~/
+  # if using the latest main branch of ablate
+  git clone https://github.com/UBCHREST/ablate.git
 
-   # or your fork
-   git clone https://github.com/USERNAME/ablate.git
-   ```
+  # or your fork
+  git clone https://github.com/USERNAME/ablate.git
+  ```
 
 6. Configure and Build
+  ```bash
+  # make the build directory
+  mkdir ablateOpt
+
+  # configure
+  cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
+
+  # make
+  make -j 8
+  ```
+
+7. Run Tests
+  ```bash
+  export TEST_MPI_COMMAND=srun
+  ctest
+  ``` 
+
+ 
