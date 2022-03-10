@@ -203,7 +203,7 @@ cd tmp_$SLURM_JOBID
 
 # Run ABLATE with Input
 echo "Start Time " `date +%s`
-srun -n $SLURM_NPROCS  ablate --input $ABLATE_DIR/tests/integrationTests/inputs/compressibleFlow/compressibleCouetteFlow.yaml -yaml::environment::title example_$SLURM_JOBID
+srun -n $NPROCS  ablate --input $ABLATE_DIR/tests/integrationTests/inputs/compressibleFlow/compressibleCouetteFlow.yaml -yaml::environment::title example_$SLURM_JOBID
 
 echo "End Time " `date +%s`
 ```
