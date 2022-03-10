@@ -21,7 +21,7 @@
 3. Set the `PROJECT_DIR` env var to a custom path and run configure
   ```bash
   export PROJECT_DIR=~/ablateProject
-
+  export LIB_DIR=$PROJECT_DIR/lib
   ./reconfigure-petsc-chrest.sh
   ```
 
