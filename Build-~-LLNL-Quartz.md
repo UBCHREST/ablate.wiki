@@ -31,17 +31,7 @@
   ```
 
 # Using Prebuilt ABLATE/PETSc
-1. ssh onto Quartz and request node
-  ```bash 
-  ssh -l USERNAME quartz.llnl.gov
-  ```
-2. To make CHREST pre-built libraries available during every login add
-  ```bash
-    module use /usr/workspace/ubchrest/modules/
-  ```
-  to your .bash_profile. Alternatively you can use the command in the terminal to make the modules available temporarily in that terminal.
-
-3. ...
+**TODO** 
 
 # Building PETSc and ABLATE using GCC
 1. ssh onto Quartz and request node
