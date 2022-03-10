@@ -1,3 +1,48 @@
+# Building custom PETSc and ABLATE using reconfigure script
+1. ssh onto Quartz and request node
+  ```bash 
+  ssh -l USERNAME quartz.llnl.gov
+  
+  # Get on to a compute node
+  #https://hpc.llnl.gov/training/tutorials/livermore-computing-psaap3-quick-start-tutorial
+  salloc -N 1 --time=60:00 -p pdebug
+  ```
+
+2. Download your copy of petsc
+
+2. Download and place the reconfigure petsc CHREST scripts in your petsc directory from https://github.com/UBCHREST/ablate/tree/main/config/quartz
+  ```bash
+  wget https://raw.githubusercontent.com/UBCHREST/ablate/main/config/quartz/reconfigure-petsc-chrest.sh
+  chmod +x reconfigure-petsc-chrest.sh
+  wget https://raw.githubusercontent.com/UBCHREST/ablate/main/config/quartz/reconfigure-petsc-chrest.py
+  chmod +x reconfigure-petsc-chrest.py
+  ```
+
+3. Set the `PROJECT_DIR` env var to a custom path and run configure
+  ```bash
+  export PROJECT_DIR=~/ablateProject
+
+  ./reconfigure-petsc-chrest.sh
+  ```
+
+4. Load the modules
+  ```bash
+  module use $PROJECT_DIR/modules/
+  ```
+
+# Using Prebuilt ABLATE/PETSc
+1. ssh onto Quartz and request node
+  ```bash 
+  ssh -l USERNAME quartz.llnl.gov
+  ```
+2. To make CHREST pre-built libraries available during every login add
+  ```bash
+    module use /usr/workspace/ubchrest/modules/
+  ```
+  to your .bash_profile. Alternatively you can use the command in the terminal to make the modules available temporarily in that terminal.
+
+3. ...
+
 # Building PETSc and ABLATE using GCC
 1. ssh onto Quartz and request node
   ```bash 
