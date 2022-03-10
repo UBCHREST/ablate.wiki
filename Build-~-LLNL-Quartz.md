@@ -59,4 +59,43 @@
   ctest
   ``` 
 
+8. Running simulation
+This is a sample of running a provided example.  Adjust the paths/inputs for your simulation or change the pool.  Jobs limits can be found by entering the `news job.lim.quartz` command on quartz.
+```bash
+#!/bin/bash
+#### See https://hpc.llnl.gov/training/tutorials/slurm-and-moab#LC
+
+##### These lines are for Slurm
+#SBATCH -N 1
+#SBATCH -J ablateTest
+#SBATCH -t 00:60:00
+#SBATCH -p pdebug
+#SBATCH --mail-type=ALL
+#SBATCH -A sunyb
+
+##### Load Required modules
+# gcc
+module load mkl/2019.0
+module load valgrind/3.16.1
+module load gcc/10.2.1
+module load  cmake/3.21.1 
+
+# Load PETSC ENV
+export PETSC_DIR="/g/g15/USERNAME/petsc"
+export PETSC_ARCH="arch-ablate-opt-gcc" # arch-ablate-debug or arch-ablate-opt
+export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+# Include the bin directory to access mpi commands
+export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
+
+# Make a temp directory so that tchem has a place to vomit its files
+mkdir tmp_$SLURM_JOBID
+cd tmp_$SLURM_JOBID
+
+##### Launch parallel job using srun.  The number of processes should be 36*nodes
+srun -n36 ~/ablateOpt/ablate --input https://raw.githubusercontent.com/UBCHREST/ablate/main/tests/integrationTests/inputs/compressibleFlow/compressibleCouetteFlow.yaml \
+	-yaml::environment::title compressibleCouette_$SLURM_JOBID
+	
+echo 'Done'
+```
  
