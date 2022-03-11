@@ -33,7 +33,6 @@
 # Using Prebuilt ABLATE/PETSc
 **TODO** 
 
-
 # Building PETSc and ABLATE using Intel (not working)
 1. ssh onto Quartz and request node
   ```bash 
@@ -47,7 +46,6 @@
 
 2. Load the required modules
   ```bash
-  module purge
   module load intel/2022.1 
   module load mkl/2020.0 
   module load mvapich2/2.3.6 
@@ -64,10 +62,8 @@
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt-intel  --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90  --CFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc" --CXX_CXXFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --FFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --download-ctetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-tchem --download-triangle --download-pnetcdf  --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR
+  ./configure PETSC_ARCH=arch-ablate-opt-intel  --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90  --CFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc" --CXXFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --FFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --download-ctetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-tchem --download-triangle --download-pnetcdf  --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR
 
-
-   
   #Build PETSc following on screen directions
   ```  
 
