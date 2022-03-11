@@ -81,23 +81,13 @@
 * Run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
 
-5. Update the the hidden file in the linux file system (~/.bashrc) to include the exports outlined in step 3 of the documentation. This will add the required environmental variables to the linux sub system.
+5. Install CLion in WSL from source.
 
-* In the home folder (~/), edit the `.bashrc` file: `sudo vim .bashrc`
+*Download [CLion-2021.3.3](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
 
-* Add the following lines to the `.bashrc`, being sure that the installation path is correctly identified:
+* Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
 
-`export PETSC_DIR="/home/<username>/petsc"`
+* Extract the file: `tar -zxvf CLion-2021.3.3.tar.gz`
 
- `export PETSC_ARCH="arch-ablate-opt"`
-
- `export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"`
-
- `export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"`
-
-* Save and exit vim by hitting esc and enter: `:wq`
-
-
-6. To Be Continued...
- 
+*Run Clion from the command line using: `sh /opt/clion-*/bin/clion.sh`
         
