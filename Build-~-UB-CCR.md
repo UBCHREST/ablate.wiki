@@ -188,6 +188,7 @@ echo "SLURMTMPDIR="$SLURMTMPDIR
 echo "working directory = "$SLURM_SUBMIT_DIR
 
 # Load the required PETSc module. Change to specific version is necessary
+module use /projects/academic/chrest/modules
 module load chrest/release
 
 # The initial srun will trigger the SLURM prologue on the compute nodes.
@@ -196,6 +197,7 @@ echo NPROCS=$NPROCS
 
 # The PMI library is necessary for srun
 export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+export HDF5_ROOT=$PETSC_DIR/$PETSC_ARCH
 
 # Make a temp directory so that tchem has a place to vomit its files
 mkdir tmp_$SLURM_JOBID
