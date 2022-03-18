@@ -1,4 +1,4 @@
-# Building custom PETSc and ABLATE using reconfigure script
+# Building custom PETSc and ABLATE using reconfigure script (not working)
 1. ssh onto Quartz and request node
   ```bash 
   ssh -l USERNAME quartz.llnl.gov
