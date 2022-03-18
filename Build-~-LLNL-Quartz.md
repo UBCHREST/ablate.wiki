@@ -246,8 +246,8 @@ srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
 echo 'Done'
 ```
 
-# Visualizing with Visit
-The best way to visualize ABLATE results on Quartz is with their VNC server and visit.
+# Visualizing with VisIt
+The best way to visualize ABLATE results on Quartz is with the LLNL virtual server and VisIt.
 1. Setup your local VNC client and connect to the vnc sever following these [directions](https://hpc.llnl.gov/software/visualization-software/vnc-realvnc).
 
 2. Once connected, in your VNC client open the linux terminal and ssh onto quartz 
@@ -255,8 +255,8 @@ The best way to visualize ABLATE results on Quartz is with their VNC server and 
 ssh -X quartz.llnl.gov
 ```
 
-3. Once connected to quartz open visit using the commands `/usr/gapps/visit/bin/visit`.  Follow the on screen directions to select a queue.  
+3. Once connected to quartz open visit using the commands `/usr/gapps/visit/bin/visit`.  Follow the on screen directions to select a queue.  Additional details can be found in in [LLNL's VisIt Documentation](https://hpc.llnl.gov/software/visualization-software/visit)
 
-4. Visit can now be used similar to local installs. 
+4. VisIt can now be used similar to local installs. 
 
  
