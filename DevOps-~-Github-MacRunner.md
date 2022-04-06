@@ -11,8 +11,18 @@ The setup required to run a Mac as a GitHub runner for CHREST
 
 3. Start the service for both arm and x86_64
 ```bash
-docker run -d --restart always --name github-runner \
-  -e RUNNER_NAME_PREFIX="chrest-runner" \
+docker run -d --restart always --name GitHub-runner-00 \
+  -e RUNNER_NAME="chrest-runner-jarvis-00" \
+  -e ACCESS_TOKEN="ADD-ACCESS_TOKEN" \
+  -e RUNNER_SCOPE="org" \
+  -e ORG_NAME="UBCHREST" \
+  -e LABELS="arm64" \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  --platform linux/arm64 \
+  myoung34/github-runner:latest
+
+docker run -d --restart always --name GitHub-runner-01 \
+  -e RUNNER_NAME="chrest-runner-jarvis-01" \
   -e ACCESS_TOKEN="ADD-ACCESS_TOKEN" \
   -e RUNNER_SCOPE="org" \
   -e ORG_NAME="UBCHREST" \
