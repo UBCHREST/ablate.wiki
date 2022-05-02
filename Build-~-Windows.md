@@ -79,9 +79,7 @@
 
 * If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-opt`
 
-* When the configure completes, run as prompted: make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all
-
-* Run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
+* When the configure completes, run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
 
 5. Install CLion in WSL from source.
