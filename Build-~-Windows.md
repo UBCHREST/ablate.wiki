@@ -8,23 +8,6 @@
     sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config
     ```
 
-* Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
-
-`sudo apt-get install software-properties-common`
-
-`sudo apt-get install libtool autoconf automake gfortran gdebi`
-
-`sudo apt-get install gcc-multilib libxi-dev libxmu-dev libxmu-headers`
-
-`sudo apt-get install libx11-dev mesa-common-dev libglu1-mesa-dev`
-
-`sudo apt-get install libfontconfig1-dev`
-
-`sudo apt-get install libfreetype6 libfreetype6-dev`
-
-`sudo apt-get install tcl tcl-dev tk tk-dev`
-
-
 3. Applicable if using CLion with WSL toolchain (suggested). The version of CMake fetched by Ubuntu WSL's apt is no longer supported by CLion, nor does CLion support the latest version of CMake (3.22.2 as of 3/3/22).
 
 * Download [cmake-3.21.5.tar.gz](https://github.com/UBCHREST/ablate/files/8178646/cmake-3.21.5.tar.gz) to the Windows download folder.
@@ -48,6 +31,23 @@
   - Clone PETSc ```git clone https://gitlab.com/petsc/petsc.git ```
      - To checkout a specific version or commit ```git checkout main``` 
      - The latest version of PETSc that has been tested against ABLATE is listed on [ablate.dev](https://ablate.dev/#status)
+
+* Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
+
+`sudo apt-get install software-properties-common`
+
+`sudo apt-get install libtool autoconf automake gfortran gdebi`
+
+`sudo apt-get install gcc-multilib libxi-dev libxmu-dev libxmu-headers`
+
+`sudo apt-get install libx11-dev mesa-common-dev libglu1-mesa-dev`
+
+`sudo apt-get install libfontconfig1-dev`
+
+`sudo apt-get install libfreetype6 libfreetype6-dev`
+
+`sudo apt-get install tcl tcl-dev tk tk-dev`
+
 
   - Configure PETSc with the following options from the petsc directory to build the debug configuration.   Run the following make command.
        ```bash
