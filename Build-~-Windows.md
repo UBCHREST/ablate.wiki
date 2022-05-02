@@ -8,9 +8,9 @@
 
 * Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/cmake-3.21.5.tar.gz home/<username>/`
 
-* Extract the file: `tar -zxvf cmake-3.20.0.tar.gz`
+* Extract the file: `tar -zxvf cmake-3.21.5.tar.gz`
 
-* Edit it's folder: `cd cmake-3.20.0`
+* Edit it's folder: `cd cmake-3.21.5`
 
 * Compile and install, this may take some time: `./bootstrap`
 
