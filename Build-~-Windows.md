@@ -87,11 +87,11 @@
 
 5. Install CLion in WSL from source.
 
-*Download [CLion-2021.3.3](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
+*Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
 
 * Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
 
-* Extract the file: `tar -zxvf CLion-2021.3.3.tar.gz`
+* Extract the file: `tar -zxvf CLion-2022.1.tar.gz`
 
-*Run Clion from the command line using: `sh /opt/clion-*/bin/clion.sh`
+*Run Clion from the command line using: `sh /opt/clion-2022.1/bin/clion.sh`
         
