@@ -48,8 +48,10 @@
 
 `sudo apt-get install tcl tcl-dev tk tk-dev`
 
+  - When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
 
   - Configure PETSc with the following options from the petsc directory to build the debug configuration.   Run the following make command.
+     
        ```bash
        # Configure debug PETSc
        ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen \
@@ -74,9 +76,6 @@
     
        # Follow the on screen directions to make PETSc
        ```
-
-
-* When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
 
 * If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-opt`
 
