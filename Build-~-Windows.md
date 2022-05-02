@@ -45,6 +45,10 @@
 
 
 4. In the Ubuntu terminal configure and built PETSc. This will build PETSc in the linux file system.
+  - Clone PETSc ```git clone https://gitlab.com/petsc/petsc.git ```
+     - To checkout a specific version or commit ```git checkout main``` 
+     - The latest version of PETSc that has been tested against ABLATE is listed on [ablate.dev](https://ablate.dev/#status)
+
   - Configure PETSc with the following options from the petsc directory to build the debug configuration.   Run the following make command.
        ```bash
        # Configure debug PETSc
