@@ -87,7 +87,7 @@
     ```bash
     # Add the following environment variables where PETSC_DIR and PETSC_ARCH are replaced with specified values from the configure command.  In wsl this means putting the following in the ~/.bashrc hidden file.
 
-    export PETSC_DIR="/path/to/petsc-install"
+    export PETSC_DIR="/home/<username>/petsc"
     export PETSC_ARCH="arch-ablate-debug" # arch-ablate-debug or arch-ablate-opt
     export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
     
