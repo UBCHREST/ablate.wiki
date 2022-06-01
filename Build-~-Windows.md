@@ -83,8 +83,20 @@
 
 * Run as prompted: make `PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
+5. Set up the environmental variables so that ABLATE can locate PETSc. The PETSC_DIR path should be the path to the downloaded PETSc files.  This value is reported in the output of the configure command.
+    ```bash
+    # Add the following environment variables where PETSC_DIR and PETSC_ARCH are replaced with specified values from the configure command.  In wsl this means putting the following in the ~/.bashrc hidden file.
 
-5. Install CLion in WSL from source.
+    export PETSC_DIR="/path/to/petsc-install"
+    export PETSC_ARCH="arch-ablate-debug" # arch-ablate-debug or arch-ablate-opt
+    export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+    
+    # Include the bin directory to access mpi commands
+    export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
+    ```
+   Specify either the arch-ablate-opt or arch-ablate-debug for PETSC_ARCH depending on what you are running.  If you are developing new capabilities you may want to specify debug.  If you are running large simulations specify opt. This can be changed at any time (may require restarting the terminal/IDE/CLion).
+
+6. Install CLion in WSL from source.
 
 *Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
 
