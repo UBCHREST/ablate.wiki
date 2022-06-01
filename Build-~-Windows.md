@@ -64,6 +64,12 @@
        # Follow the on screen directions to make PETSc
        ```
 
+* If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-debug`
+
+* When the configure completes, run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-debug all`
+
+* Run as prompted: make `PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-debug check`
+
   - Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
        # Configure opt PETSc
@@ -98,7 +104,7 @@
 
 6. Install CLion in WSL from source.
 
-*Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
+* Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
 
 * Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
 
