@@ -90,7 +90,7 @@
 
 * Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
 
-* Extract the file: `tar -zxvf CLion-2022.1.tar.gz` -C /opt/
+* Extract the file: `tar -zxvf CLion-2022.1.tar.gz -C /opt/`
 
 *Run Clion from the command line using: `sh /opt/clion-2022.1/bin/clion.sh`
         
