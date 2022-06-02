@@ -85,7 +85,11 @@
 
 * If the configure fails for any reason, you may reset the configuration using: `sudo rm -r arch-ablate-opt`
 
-* When the configure completes, run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all`
+* When the configure completes, run as prompted:
+
+`make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-debug all`
+
+`make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all`
 
 * Run as prompted: make `PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
