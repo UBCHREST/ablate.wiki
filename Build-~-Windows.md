@@ -54,7 +54,7 @@
      
        ```bash
        # Configure debug PETSc
-       ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen \
+       ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-netcdf --download-p4est \
             --download-parmetis --download-pnetcdf --download-scalapack \
@@ -73,7 +73,7 @@
   - Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
        # Configure opt PETSc
-       ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen \
+       ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-netcdf --download-p4est \
             --download-parmetis --download-pnetcdf --download-scalapack \
