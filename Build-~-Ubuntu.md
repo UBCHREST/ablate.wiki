@@ -14,7 +14,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    1. Configure PETSc with the following options from the petsc directory to build the debug configuration.  Visit the [ABLATE wiki](https://github.com/UBCHREST/ablate/wiki) for OS specific commands.  Run the following make command.
        ```bash
        # Configure debug PETSc
-       ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen \
+       ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-netcdf --download-p4est \
             --download-parmetis --download-pnetcdf --download-scalapack \
@@ -27,7 +27,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    2. Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
        # Configure opt PETSc
-       ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen \
+       ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-netcdf --download-p4est \
             --download-parmetis --download-pnetcdf --download-scalapack \
@@ -104,7 +104,7 @@ You may run into a difficulty like this: For me (Ben Trettel), `/usr/local/man/`
 
 ```
 sudo apt install libblas-dev liblapack-dev
-./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen \
+./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen --download-tetgen \
    --download-egads --download-fftw --download-hdf5 --download-metis \
    --download-ml --download-mumps --download-netcdf --download-p4est \
    --download-parmetis --download-pnetcdf --download-scalapack \
