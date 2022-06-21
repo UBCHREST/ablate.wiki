@@ -91,7 +91,7 @@
 
 `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all`
 
-* Run as prompted: make `PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
+* Run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
 
 5. Set up the environmental variables so that ABLATE can locate PETSc. The PETSC_DIR path should be the path to the downloaded PETSc files.  This value is reported in the output of the configure command.
     ```bash
