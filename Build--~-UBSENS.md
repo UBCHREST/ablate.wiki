@@ -55,10 +55,17 @@ Once TensorFlow is installed ablate must be reconfigured using cmake with the ``
 ## Using CLion over SSH
 This step-by-step guide can be used instead of the [general guide](https://ablate.dev/content/development/BuildingAblateLocally.html#downloading-and-building-with-clion-with-installed-dependencies)
 
-1. Download and Install [CLion](https://www.jetbrains.com/clion/). Windows users can install the native Windows version of CLion.
-2. Open CLion and under the welcome windows select `Remote Development > SSH`. 
+1. On the remote computer create the development environment.
+    - Create a clion directory `mkdir /DATA/PATH/clion`
+    - Clone your fork of ablate `git clone git@github.com:USERNAME/ablate.git /DATA/PATH/ablate`
+2. Download and Install [CLion](https://www.jetbrains.com/clion/). Windows users can install the native Windows version of CLion.
+3. Open CLion and under the welcome windows select `Remote Development > SSH`. 
     <img width="443" alt="image" src="https://user-images.githubusercontent.com/75279702/175662992-ca48fe46-ace4-4482-9cae-5c64b2e401a4.png">
-3. Enter your username/password and machine information. You may have to specify the path to your private key.  Select `Check Connection and Continue`
-4. The choose IDE and Project dialog box will open. 
+4. Enter your username/password and machine information. You may have to specify the path to your private key.  Select `Check Connection and Continue`
+5. The choose IDE and Project dialog box will open. 
     - Select the latest CLion version under `IDE version:`
     - Select `Other options...` and chosen `Select install path`. 
+    - Specify the Install and project paths as shown:
+        <img width="310" alt="image" src="https://user-images.githubusercontent.com/75279702/175664187-c303617c-7687-44d7-9e15-ed25a5f6ae33.png">
+    - `Download and install IDE.`
+6. Steps 1-5 only need to be performed once.  To connect to the remote project, select the machine under `Remote Development > SSH`
