@@ -57,4 +57,8 @@ This step-by-step guide can be used instead of the [general guide](https://ablat
 
 1. Download and Install [CLion](https://www.jetbrains.com/clion/). Windows users can install the native Windows version of CLion.
 2. Open CLion and under the welcome windows select `Remote Development > SSH`. 
-<img width="443" alt="image" src="https://user-images.githubusercontent.com/75279702/175662992-ca48fe46-ace4-4482-9cae-5c64b2e401a4.png">
+    <img width="443" alt="image" src="https://user-images.githubusercontent.com/75279702/175662992-ca48fe46-ace4-4482-9cae-5c64b2e401a4.png">
+3. Enter your username/password and machine information. You may have to specify the path to your private key.  Select `Check Connection and Continue`
+4. The choose IDE and Project dialog box will open. 
+    - Select the latest CLion version under `IDE version:`
+    - Select `Other options...` and chosen `Select install path`. 
