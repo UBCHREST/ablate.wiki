@@ -69,3 +69,4 @@ This step-by-step guide can be used instead of the [general guide](https://ablat
         <img width="310" alt="image" src="https://user-images.githubusercontent.com/75279702/175664187-c303617c-7687-44d7-9e15-ed25a5f6ae33.png">
     - `Download and install IDE.`
 6. Steps 1-5 only need to be performed once.  To connect to the remote project, select the machine under `Remote Development > SSH`
+7. Continue with step 4 on [ablate.dev Building ABLATE Locally](https://ablate.dev/content/development/BuildingAblateLocally.html#downloading-and-building-with-clion-with-installed-dependencies)
