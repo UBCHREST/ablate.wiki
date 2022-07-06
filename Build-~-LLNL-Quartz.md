@@ -1,3 +1,4 @@
+<!---
 # Building custom PETSc and ABLATE using reconfigure script (not working)
 1. ssh onto Quartz and request node
   ```bash 
@@ -139,7 +140,7 @@ srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
 	
 echo 'Done'
 ```
-
+--->
 # Building PETSc and ABLATE using GCC
 1. ssh onto Quartz and request node
   ```bash 
