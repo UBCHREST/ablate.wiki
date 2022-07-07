@@ -169,7 +169,7 @@ echo 'Done'
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt-gcc  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-tchem --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 
+  ./configure PETSC_ARCH=arch-ablate-opt-gcc  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-tchem --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 --download-kokkos
 
   #Build PETSc following on screen directions
   ```  
