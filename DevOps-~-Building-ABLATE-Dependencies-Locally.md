@@ -5,7 +5,7 @@ When testing for PETSc or other dependencies api changes it is often useful to b
    1. Clone [petcs-docker](https://github.com/UBCHREST/petsc-docker)
    2. From cloned pets-docker directory build the petsc-docker image
    ```bash
-   docker build . --file Dockerfile --tag=petsc-build
+   docker build . --file Dockerfile --tag=petsc-build-local
    ```
    3. The following build arguments can be set when building using the ```--build-arg argument_name=value```
 
@@ -16,3 +16,24 @@ When testing for PETSc or other dependencies api changes it is often useful to b
    | CXX | c++ complier | g++,clang++ |
    | Index64Bit | enables [–with-64-bit-indices](https://petsc.org/main/docs/manualpages/Sys/PetscInt/) flag in PETSc | 0,1 |
 3. Build ABLATE Dependency Image   
+   1. Within the ablate directory build the ablateDepencyFile using the new petsc-build image
+   ```bash
+   docker build . --file DockerDependencyFile --tag=ablate-dependencies-local --build-arg PETSC_BASE_IMAGE=petsc-build-local
+   ```
+4. Build and test ABLATE Test File
+   1. Within the ablate directory build the AblateTestFile using the new dependency image
+   ```bash
+   docker build -t ablate_testing_image-local -f DockerTestFile . --build-arg ABLATE_DEPENDENCY_IMAGE=ablate-dependencies-local
+   ```
+   2. Run all ABLATE tests with the built image
+   ```bash
+   docker run --rm ablate_testing_image-local 
+   ```
+   3. Individual tests can be run using interactive docker mode
+   ```bash
+   docker run -it --rm ablate_testing_image-local /bin/bash
+   ```
+
+
+
+ 
