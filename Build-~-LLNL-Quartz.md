@@ -197,6 +197,7 @@ echo 'Done'
 
   # make the build directory
   mkdir ablateOpt
+  cd ablateOpt
 
   # configure
   cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
