@@ -1,0 +1,1 @@
+When testing for PETSc or other dependencies api changes it is often useful to build the docker dependency file locally for testing. 
