@@ -1,0 +1,140 @@
+
+The University at Buffalo Center for Computational Research [(CCR)](http://www.buffalo.edu/ccr.html) is UB's Supercomputing center. The following are useful links to get started at CCR:
+
+* [CCR Getting Started](http://www.buffalo.edu/ccr/support/getting-started.html)
+* [CCR Knowledge Base](https://ubccr.freshdesk.com/support/home)
+* [CCR OnDemand](https://ondemand.ccr.buffalo.edu) - an integrated, single access point for all of your HPC resources
+* [CCR Coldfront](https://coldfront.ccr.buffalo.edu) - resource allocation management tool built
+
+## Notes:
+
+1. These directions assume that you have access to the CHREST project spaces on CCR.
+
+## Building PETSc and ABLATE using GCC
+1. ssh onto CCR and request node
+  ```bash 
+  ssh USERNAME@vortex.ccr.buffalo.edu
+  ```
+
+2. Load the required modules
+  ```bash
+  module load intel/20.2
+  module load intel-mpi/2020.2
+  module load gcc/11.2.0
+  module load cmake/3.22.3
+  module load valgrind/3.14.0
+  module load gdb/7.8
+  export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+  ```
+
+3. Clone PETSc
+  ```bash
+  # CD into the CHREST project space.  You may need to create a user specific directory
+  cd /projects/academic/chrest/USERNAME
+
+  # Clone petsc in this directory
+  git clone https://gitlab.com/petsc/petsc.git
+  cd petsc
+  git checkout main
+  ```
+
+4. Configure/Build PETSc
+  ```bash
+  ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-ml --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos
+
+  #Build PETSc following on screen directions
+  ```  
+
+ 
+
+## Submitting Jobs to CCR
+CCR uses SLURM for scheduling and therefore job scripts specify the job. Details about [SLURM Commands](https://ubccr.freshdesk.com/support/solutions/articles/5000686927) and [Submitting a SLURM Job Script](https://ubccr.freshdesk.com/support/solutions/articles/5000688140-submitting-a-slurm-job-script) are provided by CCR. The following example script runs all tests of ablate. Save the script in either ```ablate-debug``` or ```ablate-release``` to test the appropriate version. Submit the job via the terminal command
+```bash
+  sbatch ablateTest.sh
+```
+
+##### Script to run all framework tests (ablateTest.sh)
+
+ ```bash
+   #!/bin/sh
+   #SBATCH --partition=general-compute --qos=general-compute
+   #SBATCH --time=00:15:00
+   #SBATCH --nodes=2
+   #SBATCH --ntasks-per-node=2
+   ##SBATCH --constraint=IB
+   #SBATCH --mem=3000
+   #SBATCH --job-name="ablate_framework_test"
+   #SBATCH --output=ablate_framework_test-srun.out
+   #SBATCH --mail-user=yourName@buffalo.edu
+   #SBATCH --mail-type=ALL
+
+   # Print the current environment
+   echo "SLURM_JOBID="$SLURM_JOBID
+   echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
+   echo "SLURM_NNODES"=$SLURM_NNODES
+   echo "SLURMTMPDIR="$SLURMTMPDIR
+
+   echo "working directory = "$SLURM_SUBMIT_DIR
+
+   # Load the required PETSc module. Change to specific version is necessary
+   module load chrest/release
+
+   # The initial srun will trigger the SLURM prologue on the compute nodes.
+   NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
+   echo NPROCS=$NPROCS
+
+   # The PMI library is necessary for srun
+   export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+
+   # Tell the tests what mpi command to use
+   export TEST_MPI_COMMAND=srun
+
+   # change to your build directory, either debug or release
+   cd $ABLATE_DIR
+   echo "current directory ="$PWD
+
+   # Run all tests
+   ctest
+
+ ```
+ 
+##### Example Script to run ABLATE with input
+```bash
+#!/bin/bash
+#SBATCH --partition=debug --qos=debug
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --job-name="exampleAblate"
+#SBATCH --mail-user=USER@buffalo.edu
+#SBATCH --mail-type=END
+
+# Print the current environment
+echo "SLURM_JOBID="$SLURM_JOBID
+echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
+echo "SLURM_NNODES"=$SLURM_NNODES
+echo "SLURMTMPDIR="$SLURMTMPDIR
+
+echo "working directory = "$SLURM_SUBMIT_DIR
+
+# Load the required PETSc module. Change to specific version is necessary
+module use /projects/academic/chrest/modules
+module load chrest/release
+
+# The initial srun will trigger the SLURM prologue on the compute nodes.
+NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
+echo NPROCS=$NPROCS
+
+# The PMI library is necessary for srun
+export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+export HDF5_ROOT=$PETSC_DIR/$PETSC_ARCH
+
+# Make a temp directory so that tchem has a place to vomit its files
+mkdir tmp_$SLURM_JOBID
+cd tmp_$SLURM_JOBID
+
+# Run ABLATE with Input
+echo "Start Time " `date +%s`
+srun -n $NPROCS  ablate --input $ABLATE_DIR/tests/integrationTests/inputs/compressibleFlow/compressibleCouetteFlow.yaml -yaml::environment::title example_$SLURM_JOBID
+
+echo "End Time " `date +%s`
+```
