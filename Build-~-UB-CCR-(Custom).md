@@ -45,7 +45,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   #Build PETSc following on screen directions
   ```  
 
-4. Clone ABALTE
+4. Clone ABLATE
   ```bash
   # CD into the CHREST project space.
   cd /projects/academic/chrest/USERNAME
