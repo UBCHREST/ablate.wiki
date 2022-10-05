@@ -45,61 +45,99 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   #Build PETSc following on screen directions
   ```  
 
- 
+4. Clone ABALTE
+  ```bash
+  # CD into the CHREST project space.
+  cd /projects/academic/chrest/USERNAME
+
+  git clone https://github.com/USERNAME/ablate.git
+  ``` 
+
+5. Configure and Build ABLATE
+1. Configure and Build
+  ```bash
+  # Create and move into an ablateOpt build directory
+  mkdir /projects/academic/chrest/USERNAME/ablateOpt
+  cd /projects/academic/chrest/USERNAME/ablateOpt
+
+  # Every time ablate is built export the environment
+  export PETSC_DIR=/projects/academic/chrest/USERNAME/petsc  
+  export PETSC_ARCH=arch-ablate-opt
+  export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+
+  # configure ablate
+  cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
+
+  # build ablate
+  make -j 
+  
+  ```
 
 ## Submitting Jobs to CCR
-CCR uses SLURM for scheduling and therefore job scripts specify the job. Details about [SLURM Commands](https://ubccr.freshdesk.com/support/solutions/articles/5000686927) and [Submitting a SLURM Job Script](https://ubccr.freshdesk.com/support/solutions/articles/5000688140-submitting-a-slurm-job-script) are provided by CCR. The following example script runs all tests of ablate. Save the script in either ```ablate-debug``` or ```ablate-release``` to test the appropriate version. Submit the job via the terminal command
+CCR uses SLURM for scheduling and therefore job scripts specify the job. Details about [SLURM Commands](https://ubccr.freshdesk.com/support/solutions/articles/5000686927) and [Submitting a SLURM Job Script](https://ubccr.freshdesk.com/support/solutions/articles/5000688140-submitting-a-slurm-job-script) are provided by CCR. The following example script runs all tests of ablate. Save the script and update the ablatePath. Submit the job via the terminal command
+  ```bash
+  sbatch ablateTest.sbatch
+  ```
+Any input files should be placed in scratch `/panasas/scratch/grp-chrest/USERNAME` to allow parallel read/write access.
+
+##### Script to run all framework tests (ablateTest.sbatch)
+
 ```bash
-  sbatch ablateTest.sh
+#!/bin/sh
+#SBATCH --partition=general-compute --qos=general-compute
+#SBATCH --time=00:15:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=2
+##SBATCH --constraint=IB
+#SBATCH --mem=3000
+#SBATCH --job-name="ablate_framework_test"
+#SBATCH --output=ablate_framework_test-srun.out
+#SBATCH --mail-user=yourName@buffalo.edu
+#SBATCH --mail-type=ALL
+
+# Print the current environment
+echo "SLURM_JOBID="$SLURM_JOBID
+echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
+echo "SLURM_NNODES"=$SLURM_NNODES
+echo "SLURMTMPDIR="$SLURMTMPDIR
+
+echo "working directory = "$SLURM_SUBMIT_DIR
+
+# Load the required modules. 
+module load intel/20.2
+module load intel-mpi/2020.2
+module load gcc/11.2.0
+module load cmake/3.22.3
+module load valgrind/3.14.0
+module load gdb/7.8
+
+# setup petsc
+export PETSC_DIR=/projects/academic/chrest/USERNAME/petsc  
+export PETSC_ARCH=arch-ablate-opt
+export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+
+# The initial srun will trigger the SLURM prologue on the compute nodes.
+NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
+echo NPROCS=$NPROCS
+
+# The PMI library is necessary for srun
+export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+
+# Tell the tests what mpi command to use
+export TEST_MPI_COMMAND=srun
+
+# change to your build directory, either debug or release
+cd /projects/academic/chrest/USERNAME/ablateOpt
+echo "current directory ="$PWD
+
+# Run all tests
+ctest
 ```
-
-##### Script to run all framework tests (ablateTest.sh)
-
- ```bash
-   #!/bin/sh
-   #SBATCH --partition=general-compute --qos=general-compute
-   #SBATCH --time=00:15:00
-   #SBATCH --nodes=2
-   #SBATCH --ntasks-per-node=2
-   ##SBATCH --constraint=IB
-   #SBATCH --mem=3000
-   #SBATCH --job-name="ablate_framework_test"
-   #SBATCH --output=ablate_framework_test-srun.out
-   #SBATCH --mail-user=yourName@buffalo.edu
-   #SBATCH --mail-type=ALL
-
-   # Print the current environment
-   echo "SLURM_JOBID="$SLURM_JOBID
-   echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
-   echo "SLURM_NNODES"=$SLURM_NNODES
-   echo "SLURMTMPDIR="$SLURMTMPDIR
-
-   echo "working directory = "$SLURM_SUBMIT_DIR
-
-   # Load the required PETSc module. Change to specific version is necessary
-   module load chrest/release
-
-   # The initial srun will trigger the SLURM prologue on the compute nodes.
-   NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
-   echo NPROCS=$NPROCS
-
-   # The PMI library is necessary for srun
-   export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-
-   # Tell the tests what mpi command to use
-   export TEST_MPI_COMMAND=srun
-
-   # change to your build directory, either debug or release
-   cd $ABLATE_DIR
-   echo "current directory ="$PWD
-
-   # Run all tests
-   ctest
-
- ```
  
 ##### Example Script to run ABLATE with input
-```bash
+ ```bash
 #!/bin/bash
 #SBATCH --partition=debug --qos=debug
 #SBATCH --time=1:00:00
@@ -116,9 +154,13 @@ echo "SLURMTMPDIR="$SLURMTMPDIR
 
 echo "working directory = "$SLURM_SUBMIT_DIR
 
-# Load the required PETSc module. Change to specific version is necessary
-module use /projects/academic/chrest/modules
-module load chrest/release
+# Load the required modules
+module load intel/20.2
+module load intel-mpi/2020.2
+module load gcc/11.2.0
+module load cmake/3.22.3
+module load valgrind/3.14.0
+module load gdb/7.8
 
 # The initial srun will trigger the SLURM prologue on the compute nodes.
 NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
@@ -126,7 +168,12 @@ echo NPROCS=$NPROCS
 
 # The PMI library is necessary for srun
 export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-export HDF5_ROOT=$PETSC_DIR/$PETSC_ARCH
+
+# setup petsc
+export PETSC_DIR=/projects/academic/chrest/mtmcgurn/petsc  
+export PETSC_ARCH=arch-ablate-opt
+export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
 
 # Make a temp directory so that tchem has a place to vomit its files
 mkdir tmp_$SLURM_JOBID
@@ -134,7 +181,7 @@ cd tmp_$SLURM_JOBID
 
 # Run ABLATE with Input
 echo "Start Time " `date +%s`
-srun -n $NPROCS  ablate --input $ABLATE_DIR/tests/integrationTests/inputs/compressibleFlow/compressibleCouetteFlow.yaml -yaml::environment::title example_$SLURM_JOBID
+srun -n $NPROCS  ablate --input /panasas/scratch/grp-chrest/example.yaml -yaml::environment::title example_$SLURM_JOBID
 
 echo "End Time " `date +%s`
 ```
