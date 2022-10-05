@@ -54,7 +54,6 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   ``` 
 
 5. Configure and Build ABLATE
-1. Configure and Build
   ```bash
   # Create and move into an ablateOpt build directory
   mkdir /projects/academic/chrest/USERNAME/ablateOpt
