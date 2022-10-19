@@ -1,7 +1,7 @@
 # Building PETSc and ABLATE using GCC
 1. ssh onto Lassen and request node
   ```bash 
-  ssh -l USERNAME quartz.llnl.gov
+  ssh USERNAME@lassen.llnl.gov
   
   # Get on to a compute node
   #https://hpc.llnl.gov/training/tutorials/livermore-computing-psaap3-quick-start-tutorial
