@@ -48,6 +48,9 @@ Some packages in ABLATE require that [TensorFlow](https://www.tensorflow.org) be
 
 Once TensorFlow is installed ablate must be reconfigured using cmake with the ```TENSORFLOW_DIR=/path/to/tensor/flow``` option.  The directory should be the directory with the include and library directories.  This can be set as an environmental variable (.bashrc, .profile, .zshrc, .etc) or passed to cmake configure directly ```-DENSORFLOW_DIR=/path/to/tensor/flow```. 
 
+## Build ABLATE
+Follow the step-by-step guide on [ablate.dev/content/installation/LocalInstall](https://ablate.dev/content/installation/LocalInstall) to download, configure, and build ABLATE locally. 
+
 ## NOTE: Installing the latest CMake manually on Ubuntu 20.04 LTS
 
 Ubuntu 20.04 LTS has CMake 3.16.3 and PETSc requires CMake 3.18 or newer. The latest CMake can be installed globally as follows.
