@@ -38,11 +38,6 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
     # Add the following environment variables where PETSC_DIR and PETSC_ARCH are replaced with specified values from the configure command.  On macOS this means putting the following in the ~/.zshrc or ~/.bashrc hidden file (depending on version).
 
     export PETSC_DIR="/path/to/petsc-install"
-    export PETSC_ARCH="arch-ablate-debug" # arch-ablate-debug or arch-ablate-opt
-    export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
-    
-    # Include the bin directory to access mpi commands
-    export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
     ```
    Specify either the arch-ablate-opt or arch-ablate-debug for PETSC_ARCH depending on what you are running.  If you are developing new capabilities you may want to specify debug.  If you are running large simulations specify opt. This can be changed at any time (may require restarting the terminal/IDE/CLion).
 
