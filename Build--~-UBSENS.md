@@ -53,7 +53,7 @@ Some packages in ABLATE require that [TensorFlow](https://www.tensorflow.org) be
 Once TensorFlow is installed ablate must be reconfigured using cmake with the ```TENSORFLOW_DIR=/path/to/tensor/flow``` option.  The directory should be the directory with the include and library directories.  This can be set as an environmental variable (.bashrc, .profile, .zshrc, .etc) or passed to cmake configure directly ```-DENSORFLOW_DIR=/path/to/tensor/flow```. 
 
 ## Using CLion over SSH
-This step-by-step guide can be used instead of the [general guide](https://ablate.dev/content/development/BuildingAblateLocally.html#downloading-and-building-with-clion-with-installed-dependencies)
+This step-by-step guide can be used instead of the [general guide](https://ablate.dev/content/installation/LocalInstall.html)
 
 1. On the remote computer create the development environment.
     - Create a clion directory `mkdir /DATA/PATH/clion`
