@@ -82,13 +82,14 @@
     export PETSC_DIR="/home/<username>/petsc"
     ```
 
-6. Install CLion in WSL from source.
+## Build ABLATE
+Follow the step-by-step guide on [ablate.dev/content/installation/LocalInstall](https://ablate.dev/content/installation/LocalInstall) to download, configure, and build ABLATE locally. For Windows WSL installation please follow the following to install CLion in WSL Linux.
 
-* Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
+1. Download [CLion-2022.1](https://www.jetbrains.com/clion/download/#section=linux) into the Windows Downloads folder.
 
-* Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
+2. Copy the file into the WSL home folder using: `cp /mnt/c/Users/<username>/Downloads/CLion-2021.3.3.tar.gz home/<username>/`
 
-* Extract the file: `tar -zxvf CLion-2022.1.tar.gz -C /opt/`
+3. Extract the file: `tar -zxvf CLion-2022.1.tar.gz -C /opt/`
 
-*Run Clion from the command line using: `sh /opt/clion-2022.1/bin/clion.sh`
+4. Run Clion from the command line using: `sh /opt/clion-2022.1/bin/clion.sh`
         
