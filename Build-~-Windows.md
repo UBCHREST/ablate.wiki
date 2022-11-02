@@ -6,6 +6,7 @@
     ```bash
     sudo apt-get update
     sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config openssl-dev
+    sudo apt-get install `sudo apt-get install software-properties-common libtool autoconf automake gfortran gdebi gcc-multilib libxi-dev libxmu-dev libxmu-headers libx11-dev mesa-common-dev libglu1-mesa-dev libfontconfig1-dev libfreetype6 libfreetype6-dev tcl tcl-dev tk tk-dev
     ```
 
 3. Applicable if using CLion with WSL toolchain (suggested). The version of CMake fetched by Ubuntu WSL's apt is no longer supported by CLion, nor does CLion support the latest version of CMake (3.22.2 as of 3/3/22).
@@ -26,27 +27,10 @@
 
 * Check which version of CMake is installed on WSL: `cmake --version`
 
-
 4. In the Ubuntu terminal configure and built PETSc. This will build PETSc in the linux file system.
   - Clone PETSc ```git clone https://gitlab.com/petsc/petsc.git ```
      - To checkout a specific version or commit ```git checkout main``` 
      - The latest version of PETSc that has been tested against ABLATE is listed on [ablate.dev](https://ablate.dev/#status)
-
-* Note that before configuring PETSc, some additional dependencies may need to be installed specifically for WSL.
-
-`sudo apt-get install software-properties-common`
-
-`sudo apt-get install libtool autoconf automake gfortran gdebi`
-
-`sudo apt-get install gcc-multilib libxi-dev libxmu-dev libxmu-headers`
-
-`sudo apt-get install libx11-dev mesa-common-dev libglu1-mesa-dev`
-
-`sudo apt-get install libfontconfig1-dev`
-
-`sudo apt-get install libfreetype6 libfreetype6-dev`
-
-`sudo apt-get install tcl tcl-dev tk tk-dev`
 
   - When running the `./configure` command, be sure to add the **`--download-cmake`** option. This ensures that `./configure` uses the latest available version of CMake in the configuration.
 
@@ -87,24 +71,16 @@
 
 * When the configure completes, run as prompted:
 
-`make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-debug all`
+   `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-debug all`
 
-`make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all`
-
-* Run as prompted: `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt check`
+   `make PETSC_DIR=/home/<username>/petsc PETSC_ARCH=arch-ablate-opt all`
 
 5. Set up the environmental variables so that ABLATE can locate PETSc. The PETSC_DIR path should be the path to the downloaded PETSc files.  This value is reported in the output of the configure command.
     ```bash
     # Add the following environment variables where PETSC_DIR and PETSC_ARCH are replaced with specified values from the configure command.  In wsl this means putting the following in the ~/.bashrc hidden file.
 
     export PETSC_DIR="/home/<username>/petsc"
-    export PETSC_ARCH="arch-ablate-debug" # arch-ablate-debug or arch-ablate-opt
-    export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
-    
-    # Include the bin directory to access mpi commands
-    export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
     ```
-   Specify either the arch-ablate-opt or arch-ablate-debug for PETSC_ARCH depending on what you are running.  If you are developing new capabilities you may want to specify debug.  If you are running large simulations specify opt. This can be changed at any time (may require restarting the terminal/IDE/CLion).
 
 6. Install CLion in WSL from source.
 
