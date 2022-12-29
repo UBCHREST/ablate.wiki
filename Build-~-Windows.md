@@ -5,8 +5,8 @@
 2. Once installed open the Ubuntu terminal and install perquisites as outlined.
     ```bash
     sudo apt-get update
-    sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config openssl-dev
-    sudo apt-get install `sudo apt-get install software-properties-common libtool autoconf automake gfortran gdebi gcc-multilib libxi-dev libxmu-dev libxmu-headers libx11-dev mesa-common-dev libglu1-mesa-dev libfontconfig1-dev libfreetype6 libfreetype6-dev tcl tcl-dev tk tk-dev
+    sudo apt-get install build-essential gfortran git cmake autoconf automake git python3-distutils libpng-dev libtool clang-format pkg-config libssl-dev
+    sudo apt-get install software-properties-common libtool autoconf automake gfortran gdebi gcc-multilib libxi-dev libxmu-dev libxmu-headers libx11-dev mesa-common-dev libglu1-mesa-dev libfontconfig1-dev libfreetype6 libfreetype6-dev tcl tcl-dev tk tk-dev
     ```
 
 3. Applicable if using CLion with WSL toolchain (suggested). The version of CMake fetched by Ubuntu WSL's apt is no longer supported by CLion, nor does CLion support the latest version of CMake (3.22.2 as of 3/3/22).
