@@ -2,7 +2,7 @@
 The setup required to run a Mac as a GitHub runner for CHREST
 
 ## Setup
-1. Install [colima](https://github.com/abiosoft/colima) and docker for Mac using homebrew.  This only needs to be done once.
+1. Install [colima](https://github.com/abiosoft/colima) and docker for Mac using [Homebrew](https://brew.sh/).  This only needs to be done once.
    ```bash
    brew install colima
    brew install docker docker-compose
