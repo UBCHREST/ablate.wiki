@@ -12,8 +12,8 @@ The setup required to run a Mac as a GitHub runner for CHREST
   
 2. Start Colima with increased parameters
    ```
-   # starts colima with 8 cores, 16 GB of memory, and 320GB of disk space
-   colima start --cpu 8 --memory 16 --disk 320
+   # starts colima with 4 cores, 12 GB of memory, and 320GB of disk space
+   colima start --cpu 4 --memory 12 --disk 320
    ```
 
 3. Start the service for both arm and x86_64
