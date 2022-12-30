@@ -1,6 +1,9 @@
 When testing for PETSc or other dependencies api changes it is often useful to build the docker dependency file locally for testing. 
 
-1. Install [docker](https://www.docker.com) locally.
+1. Install docker locally using the official docker or alternative:
+    - [Docker desktop](https://www.docker.com) 
+    - [Colima - container runtimes on macOS (and Linux) with minimal setup](https://github.com/abiosoft/colima)
+
 2. Building Petsc-Docker
    1. Clone [petcs-docker](https://github.com/UBCHREST/petsc-docker)
    2. From cloned pets-docker directory build the petsc-docker image
