@@ -209,3 +209,30 @@ srun -n $NPROCS  ablate --input $ABLATE_DIR/tests/integrationTests/inputs/compre
 
 echo "End Time " `date +%s`
 ```
+
+### Using XDFM Generator with ABLATE
+A prebuilt version of XDMF generator can be run without build ablate.  
+
+1. For each session, load the required modules
+```
+module load intel/20.2
+module load intel-mpi/2020.2
+module load gcc/11.2.0
+module load cmake/3.22.3
+module load valgrind/3.14.0
+module load gdb/7.8
+export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+```
+
+2. Pass the output directory of hdf5 files into xdmf generator
+```
+/projects/academic/chrest/xdmfGenerator/opt/xdmfGenerator /path/to/hdf5/folder
+
+# example 
+/projects/academic/chrest/xdmfGenerator/opt/xdmfGenerator /panasas/scratch/grp-chrest/mtmcgurn/ablateInputs/slabBurner2D/6G-280x40-adapt-rad-loss-physics-constrained-12824245/domain
+
+# or 
+/projects/academic/chrest/xdmfGenerator/opt/xdmfGenerator  /panasas/scratch/grp-chrest/mtmcgurn/ablateInputs/slabBurner2D/6G-280x40-adapt-rad-loss-physics-constrained-12824245/slab\ boundary_monitor/
+```
+
+3. If the xdmfGenerator appears to hang, delete the *.xdmf and run again
