@@ -139,8 +139,7 @@ for example, to request two nodes for 60 min:
 salloc -N 2 -t 60
 ```
 
-2.  Start Server(s) and Create SSH Tunnel
-Specify the number of pvserver tasks, for example, 16 tasks:
+2.  Start Server(s) and Create SSH Tunnel. Specify the number of pvserver tasks, for example, to request 16 tasks:
 
 ```bash
 pvserver_parallel 16
@@ -165,7 +164,9 @@ Once you have one or more pvserver tasks running on the cluster, you can connect
 
 4. Enter the values as shown here to configure the connection and save it.
 
+```bash
 Server Type:  Client / Server
        Host:  localhost
        Port:  11111
+```
 
