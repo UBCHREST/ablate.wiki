@@ -130,16 +130,17 @@ ssh -X quartz.llnl.gov
 
 # Visualizing with ParaView
 
+1. Type module avail paraview to see the available options. You can specify a particular version in the module command, e.g., module load paraview/5.11.0.
 Not that your desktop installation of ParaView should match the version you are running on the LC cluster!
 If you aren't sure what version you are using, you can open the Help > About menu item within the ParaView application. On the cluster, you can run pvserver -V to retrieve the version information.
 
-1.  Allocate Resources. For example, to request two nodes for 60 min:
+2.  Allocate Resources, e.g., to request two nodes for 60 min:
 
 ```bash
 salloc -N 2 -t 60
 ```
 
-2.  Start Server(s) and Create SSH Tunnel. Specify the number of pvserver tasks, for example, to request 16 tasks:
+3.  Start Server(s) and Create SSH Tunnel. Specify the number of pvserver tasks, e.g., to request 16 tasks:
 
 ```bash
 pvserver_parallel 16
@@ -159,10 +160,10 @@ For Windows with Plink (PuTTY Link):
 plink -L 11111:quartz####:11111 user@quartz.llnl.gov
 ```
 
-3.  Connect Desktop ParaView Client
+4.  Connect Desktop ParaView Client
 Once you have one or more pvserver tasks running on the cluster, you can connect from your desktop client. Open ParaView on your desktop (if you haven't had it running already). Then, click on the Connect icon, or select File > Connect from the menus. Here you can set up a new server configuration.
 
-4. Enter the values as shown here to configure the connection and save it.
+5. Enter the values as shown here to configure the connection and save it.
 
 ```bash
 Server Type:  Client / Server
