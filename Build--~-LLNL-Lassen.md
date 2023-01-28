@@ -133,8 +133,7 @@ ssh -X quartz.llnl.gov
 Not that your desktop installation of ParaView should match the version you are running on the LC cluster!
 If you aren't sure what version you are using, you can open the Help > About menu item within the ParaView application. On the cluster, you can run pvserver -V to retrieve the version information.
 
-1.  Allocate Resources
-for example, to request two nodes for 60 min:
+1.  Allocate Resources. For example, to request two nodes for 60 min:
 
 ```bash
 salloc -N 2 -t 60
