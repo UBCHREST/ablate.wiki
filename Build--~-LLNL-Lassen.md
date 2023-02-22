@@ -24,7 +24,7 @@
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade   --with-debugging=0 --with-libpng --with-64-bit-indices=1  --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 --download-kokkos
+  ./configure PETSC_ARCH=arch-ablate-opt --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade   --with-debugging=0 --with-libpng --with-64-bit-indices=1  --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 --download-kokkos
 
   #Build PETSc following on screen directions
   ```  
