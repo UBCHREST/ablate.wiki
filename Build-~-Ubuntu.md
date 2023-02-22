@@ -16,8 +16,8 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
        # Configure debug PETSc
        ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
-            --download-ml --download-mumps --download-netcdf --download-p4est \
-            --download-parmetis --download-pnetcdf --download-scalapack \
+            --download-ml --download-mumps --download-p4est \
+            --download-parmetis --download-scalapack \
             --download-slepc --download-suitesparse --download-superlu_dist \
             --download-triangle --with-slepc --download-zlib --with-libpng --download-kokkos --download-opencascade
     
@@ -29,8 +29,8 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
        # Configure opt PETSc
        ./configure PETSC_ARCH=arch-ablate-opt --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
             --download-egads --download-fftw --download-hdf5 --download-metis \
-            --download-ml --download-mumps --download-netcdf --download-p4est \
-            --download-parmetis --download-pnetcdf --download-scalapack \
+            --download-ml --download-mumps --download-p4est \
+            --download-parmetis --download-scalapack \
             --download-slepc --download-suitesparse --download-superlu_dist \
             --download-triangle --with-slepc --download-zlib --with-libpng --download-opencascade --download-kokkos --with-debugging=0 
     
@@ -102,8 +102,8 @@ You may run into a difficulty like this: For me (Ben Trettel), `/usr/local/man/`
 sudo apt install libblas-dev liblapack-dev
 ./configure PETSC_ARCH=arch-ablate-debug --download-mpich --download-ctetgen --download-tetgen \
    --download-egads --download-fftw --download-hdf5 --download-metis \
-   --download-ml --download-mumps --download-netcdf --download-p4est \
-   --download-parmetis --download-pnetcdf --download-scalapack \
+   --download-ml --download-mumps --download-p4est \
+   --download-parmetis --download-scalapack \
    --download-slepc --download-suitesparse --download-superlu_dist \
    --download-triangle --with-slepc --download-zlib --with-libpng \
    --download-opencascade \
