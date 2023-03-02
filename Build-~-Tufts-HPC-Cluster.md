@@ -75,62 +75,47 @@ export DATA_DIR=/cluster/tufts/GROUP/USERNAME
   
   ```
 
-## Submitting Jobs to CCR
-CCR uses SLURM for scheduling and therefore job scripts specify the job. Details about [SLURM Commands](https://ubccr.freshdesk.com/support/solutions/articles/5000686927) and [Submitting a SLURM Job Script](https://ubccr.freshdesk.com/support/solutions/articles/5000688140-submitting-a-slurm-job-script) are provided by CCR. The following example script runs all tests of ablate. Save the script and update the ablatePath. Submit the job via the terminal command
+## Submitting Jobs to PAX
+PAX uses SLURM for scheduling and therefore job scripts specify the job. Details about [SLURM Commands](https://tufts.app.box.com/v/Pax-User-Guide). The following example script runs all tests of ablate. Save the script and update the `DATA_DIR`. Submit the job via the terminal command
   ```bash
   sbatch ablateTest.sbatch
   ```
-Any input files should be placed in scratch `/panasas/scratch/grp-chrest/USERNAME` to allow parallel read/write access.
 
 ##### Script to run all framework tests (ablateTest.sbatch)
 
 ```bash
-#!/bin/sh
-#SBATCH --partition=general-compute --qos=general-compute
-#SBATCH --time=00:15:00
-#SBATCH --nodes=2
-#SBATCH --ntasks-per-node=2
-##SBATCH --constraint=IB
-#SBATCH --mem=3000
-#SBATCH --job-name="ablate_framework_test"
-#SBATCH --output=ablate_framework_test-srun.out
-#SBATCH --mail-user=yourName@buffalo.edu
+#!/bin/bash
+#SBATCH -J ablateTest   #job name
+#SBATCH --time=00-01:00:00  #requested time
+#SBATCH -p mpi    #running on "mpi" partition/queue
+#SBATCH -N 2    #1 nodes
+#SBATCH	-n 20   #8 tasks total
+#SBATCH -c 1
+#SBATCH --mail-user=USERNAME@buffalo.edu
 #SBATCH --mail-type=ALL
 
-# Print the current environment
-echo "SLURM_JOBID="$SLURM_JOBID
-echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
-echo "SLURM_NNODES"=$SLURM_NNODES
-echo "SLURMTMPDIR="$SLURMTMPDIR
+# Load the modules
+module load BLAS/3.5.0
+module load lapack/3.5.0
+module load openmpi/2.1.2 
+module load cmake/3.23_gui
+module load valgrind/3.16.1
+module load python/3.6.0
+module load gcc/9.3.0 
 
-echo "working directory = "$SLURM_SUBMIT_DIR
+# update the data dir
+export DATA_DIR=/cluster/tufts/GROUP/USERNAME
 
-# Load the required modules. 
-module load intel/20.2
-module load intel-mpi/2020.2
-module load gcc/11.2.0
-module load cmake/3.22.3
-module load valgrind/3.14.0
-module load gdb/7.8
-
-# setup petsc
-export PETSC_DIR=/projects/academic/chrest/USERNAME/petsc  
-export PETSC_ARCH=arch-ablate-opt
+# make petsc findable.  This needs to be run every time before ABLATE is built.
+export PETSC_DIR="${DATA_DIR}/petsc" #UPDATE to the real path of petsc
+export PETSC_ARCH="arch-ablate-opt" 
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
-
-# The initial srun will trigger the SLURM prologue on the compute nodes.
-NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
-echo NPROCS=$NPROCS
-
-# The PMI library is necessary for srun
-export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-
-# Tell the tests what mpi command to use
-export TEST_MPI_COMMAND=srun
+# Include the bin directory to access mpi commands
+export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
 
 # change to your build directory, either debug or release
-cd /projects/academic/chrest/USERNAME/ablateOpt
+cd ${DATA_DIR}/ablateOpt
 echo "current directory ="$PWD
 
 # Run all tests
@@ -140,49 +125,44 @@ ctest
 ##### Example Script to run ABLATE with input
  ```bash
 #!/bin/bash
-#SBATCH --partition=debug --qos=debug
-#SBATCH --time=1:00:00
-#SBATCH --nodes=1
-#SBATCH --job-name="exampleAblate"
-#SBATCH --mail-user=USER@buffalo.edu
-#SBATCH --mail-type=END
+#SBATCH -J ablateTest   #job name
+#SBATCH --time=00-01:00:00  #requested time
+#SBATCH -p mpi    #running on "mpi" partition/queue
+#SBATCH -N 2    #1 nodes
+#SBATCH	-n 20   #8 tasks total
+#SBATCH -c 1
+#SBATCH --mail-user=USERNAME@buffalo.edu
+#SBATCH --mail-type=ALL
 
-# Print the current environment
-echo "SLURM_JOBID="$SLURM_JOBID
-echo "SLURM_JOB_NODELIST"=$SLURM_JOB_NODELIST
-echo "SLURM_NNODES"=$SLURM_NNODES
-echo "SLURMTMPDIR="$SLURMTMPDIR
+# Load the modules
+module load BLAS/3.5.0
+module load lapack/3.5.0
+module load openmpi/2.1.2 
+module load cmake/3.23_gui
+module load valgrind/3.16.1
+module load python/3.6.0
+module load gcc/9.3.0 
 
-echo "working directory = "$SLURM_SUBMIT_DIR
+#Update the path to your data directory
+export DATA_DIR=/cluster/tufts/GROUP/USERNAME
 
-# Load the required modules
-module load intel/20.2
-module load intel-mpi/2020.2
-module load gcc/11.2.0
-module load cmake/3.22.3
-module load valgrind/3.14.0
-module load gdb/7.8
-
-# The initial srun will trigger the SLURM prologue on the compute nodes.
-NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
-echo NPROCS=$NPROCS
-
-# The PMI library is necessary for srun
-export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-
-# setup petsc
-export PETSC_DIR=/projects/academic/chrest/mtmcgurn/petsc  
-export PETSC_ARCH=arch-ablate-opt
+# make petsc findable.  This needs to be run every time before ABLATE is built.
+export PETSC_DIR="${DATA_DIR}/petsc" #UPDATE to the real path of petsc
+export PETSC_ARCH="arch-ablate-opt" # arch-ablate-debug or arch-ablate-opt
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+# Include the bin directory to access mpi commands
+export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
 
-# Make a temp directory so that tchem has a place to vomit its files
+# Get the input file
+wget https://raw.githubusercontent.com/UBCHREST/ablate/main/tests/integrationTests/inputs/compressibleFlow/compressibleFlowVortexLodi.yaml
+export INPUT_FILE=$(pwd)/compressibleFlowVortexLodi.yaml
+
+# Make a temp directory to contain all of the files
 mkdir tmp_$SLURM_JOBID
 cd tmp_$SLURM_JOBID
 
-# Run ABLATE with Input
-echo "Start Time " `date +%s`
-srun -n $NPROCS  ablate --input /panasas/scratch/grp-chrest/example.yaml -yaml::environment::title example_$SLURM_JOBID
-
-echo "End Time " `date +%s`
+##### Launch parallel job using srun. 
+mpirun ${DATA_DIR}/ablateOpt/ablate --input $INPUT_FILE \
+	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 ```
