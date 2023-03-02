@@ -1,31 +1,32 @@
 
 The Tufts High-Performance Computing (HPC) Cluster is available to Tufts researchers, faculty, student, staff.  More information if available at their [documentation](https://it.tufts.edu/high-performance-computing).
 
-## Notes:
-This documentation will reference the DATA_DIR.  This directory should be located in your project directory such as `/cluster/tufts/GROUP/USERNAME`
-
-
 ## Building PETSc and ABLATE
 1. ssh onto Pax and request node
   ```bash 
   ssh USERNAME@login.pax.tufts.edu  
   ```
 
+2. This documentation will reference the DATA_DIR.  This directory should be located in your project directory such as `/cluster/tufts/GROUP/USERNAME`.  This can be set using the export command.
+```bash
+export DATA_DIR=/cluster/tufts/GROUP/USERNAME
+```
+
 2. Load the required modules
   ```bash
-  module load intel/20.2
-  module load intel-mpi/2020.2
-  module load gcc/11.2.0
-  module load cmake/3.22.3
-  module load valgrind/3.14.0
-  module load gdb/7.8
-  export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+  module load BLAS/3.5.0
+  module load lapack/3.5.0
+  module load openmpi/2.1.2 
+  module load cmake/3.23_gui
+  module load valgrind/3.16.1
+  module load python/3.6.0
+  module load gcc/9.3.0 
   ```
 
 3. Clone PETSc
   ```bash
-  # CD into the CHREST project space.  You may need to create a user specific directory
-  cd /projects/academic/chrest/USERNAME
+  # CD into the data directory
+  cd ${DATA_DIR}
 
   # Clone petsc in this directory
   git clone https://gitlab.com/petsc/petsc.git
@@ -35,36 +36,42 @@ This documentation will reference the DATA_DIR.  This directory should be locate
 
 4. Configure/Build PETSc
   ```bash
-  ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos --with-64-bit-indices=1
+  ./configure PETSC_ARCH=arch-ablate-opt  --download-ctetgen --download-ks --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-debugging=0  --with-64-bit-indices=1 --with-mpi-compilers --download-kokkos
 
   #Build PETSc following on screen directions
   ```  
 
 4. Clone ABLATE
   ```bash
-  # CD into the CHREST project space.
-  cd /projects/academic/chrest/USERNAME
+  # CD into the DATA_DIR
+  cd ${DATA_DIR}
 
+  # if using the latest main branch of ablate
+  git clone https://github.com/UBCHREST/ablate.git
+
+  # or your fork
   git clone https://github.com/USERNAME/ablate.git
   ``` 
 
 5. Configure and Build ABLATE
   ```bash
   # Create and move into an ablateOpt build directory
-  mkdir /projects/academic/chrest/USERNAME/ablateOpt
-  cd /projects/academic/chrest/USERNAME/ablateOpt
+  mkdir ${DATA_DIR}/ablateOpt
+  cd ${DATA_DIR}/ablateOpt
 
   # Every time ablate is built export the environment
-  export PETSC_DIR=/projects/academic/chrest/USERNAME/petsc  
+  export PETSC_DIR=${DATA_DIR}/petsc  
   export PETSC_ARCH=arch-ablate-opt
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+  # Include the bin directory to access mpi commands
+  export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
 
   # configure ablate
   cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
 
   # build ablate
-  make -j 
+  make
   
   ```
 
