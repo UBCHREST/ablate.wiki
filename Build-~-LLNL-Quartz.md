@@ -133,6 +133,7 @@ echo 'Done'
 
 3. Clone PETSc
   ```bash
+  cd /p/lustre2/USERNAME
   git clone https://gitlab.com/petsc/petsc.git
   cd petsc
   git checkout main
@@ -140,14 +141,14 @@ echo 'Done'
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos
+  ./configure PETSC_ARCH=arch-ablate-opt  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos --download-kokkos-commit=3.7.01
 
   #Build PETSc following on screen directions
   ```  
 
 5. Clone ABLATE
   ```bash
-  cd ~/
+  cd /p/lustre2/USERNAME
   # if using the latest main branch of ablate
   git clone https://github.com/UBCHREST/ablate.git
 
@@ -158,7 +159,7 @@ echo 'Done'
 6. Configure and Build
   ```bash
   # make petsc findable.  This needs to be run every time before ABLATE is built.
-  export PETSC_DIR="/g/g15/USERNAME/petsc" #UPDATE to the real path of petsc
+  export PETSC_DIR="/p/lustre2/USERNAME/petsc" #UPDATE to the real path of petsc
   export PETSC_ARCH="arch-ablate-opt" # arch-ablate-debug or arch-ablate-opt
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
