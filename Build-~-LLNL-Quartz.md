@@ -277,7 +277,7 @@ ssh -X quartz.llnl.gov
  # Visualizing with ParaView
 
 1. Type module avail paraview to see the available options. You can specify a particular version in the module command, e.g., module load paraview/5.11.0.
-Not that your desktop installation of ParaView should match the version you are running on the LC cluster!
+Note that your desktop installation of ParaView should match the version you are running on the LC cluster!
 If you aren't sure what version you are using, you can open the Help > About menu item within the ParaView application. On the cluster, you can run pvserver -V to retrieve the version information.
 
 2.  Allocate Resources, e.g., to request two nodes for 60 min:
