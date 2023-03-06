@@ -1,4 +1,4 @@
 The ABLATE development wiki is a source for user provided notes, hints, and workarounds for building and using ABLATE.  Information contained in this wiki is not part of the main [documentation](https://ubchrest.github.io/ablate/) and is not included in PRs.  The main development documentation includes details and directions specific that that version of ABLATE and should be relatively timeless.  The wiki development notes is for temporary development notes and OS specific issues.
 
 ## KOKKOS NOTE 2023/03/06
-There is an incompiblity with the latest version of Tiens/TChem and Kokkos.  When building PETSc pin Kokkos to `--download-kokkos-commit=3.7.01`
+There is an incompatibility with the latest version of Tiens/TChem and Kokkos.  When building PETSc pin Kokkos to `--download-kokkos-commit=3.7.01`
