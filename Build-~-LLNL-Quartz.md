@@ -1,40 +1,4 @@
-<!---
-# Building custom PETSc and ABLATE using reconfigure script (not working)
-1. ssh onto Quartz and request node
-  ```bash 
-  ssh -l USERNAME quartz.llnl.gov
-  
-  # Get on to a compute node
-  #https://hpc.llnl.gov/training/tutorials/livermore-computing-psaap3-quick-start-tutorial
-  salloc -N 1 --time=60:00 -p pdebug
-  ```
-
-2. Download your copy of petsc
-
-2. Download and place the reconfigure petsc CHREST scripts in your petsc directory from https://github.com/UBCHREST/ablate/tree/main/config/quartz
-  ```bash
-  wget https://raw.githubusercontent.com/UBCHREST/ablate/main/config/quartz/reconfigure-petsc-chrest.sh
-  chmod +x reconfigure-petsc-chrest.sh
-  wget https://raw.githubusercontent.com/UBCHREST/ablate/main/config/quartz/reconfigure-petsc-chrest.py
-  chmod +x reconfigure-petsc-chrest.py
-  ```
-
-3. Set the `PROJECT_DIR` env var to a custom path and run configure
-  ```bash
-  export PROJECT_DIR=~/ablateProject
-  export LIB_DIR=$PROJECT_DIR/lib
-  ./reconfigure-petsc-chrest.sh
-  ```
-
-4. Load the modules
-  ```bash
-  module use $PROJECT_DIR/modules/
-  ```
-
-# Using Prebuilt ABLATE/PETSc
-**TODO** 
-
-# Building PETSc and ABLATE using Intel (not working)
+# Building PETSc and ABLATE using GCC
 1. ssh onto Quartz and request node
   ```bash 
   ssh -l USERNAME quartz.llnl.gov
@@ -47,11 +11,10 @@
 
 2. Load the required modules
   ```bash
-  module load intel/2022.1 
-  module load mkl/2020.0 
-  module load mvapich2/2.3.6 
+  module load mkl/2019.0
   module load valgrind/3.16.1
-  module load cmake/3.21.1 
+  module load gcc/10.2.1
+  module load cmake/3.21.1
   ```
 
 3. Clone PETSc
@@ -63,7 +26,7 @@
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt-intel  --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90  --CFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc" --CXXFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --FFLAGS="-gcc-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/gcc -gxx-name=/usr/tce/packages/gcc/gcc-10.2.1/bin/g++ -fPIC" --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR --download-kokkos
+  ./configure PETSC_ARCH=arch-ablate-opt-gcc  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 --download-kokkos
 
   #Build PETSc following on screen directions
   ```  
@@ -80,6 +43,14 @@
 
 6. Configure and Build
   ```bash
+  # make petsc findable.  This needs to be run every time before ABLATE is built.
+  export PETSC_DIR="/g/g15/USERNAME/petsc" #UPDATE to the real path of petsc
+  export PETSC_ARCH="arch-ablate-opt-gcc" # arch-ablate-debug or arch-ablate-opt
+  export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+  # Include the bin directory to access mpi commands
+  export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
+
   # make the build directory
   mkdir ablateOpt
   cd ablateOpt
@@ -113,10 +84,10 @@ This is a sample of running a provided example.  Adjust the paths/inputs for you
 #SBATCH -A sunyb
 
 ##### Load Required modules
-module load intel/2022.1 
-module load mkl/2020.0 
-module load mvapich2/2.3.6 
+# gcc
+module load mkl/2019.0
 module load valgrind/3.16.1
+module load gcc/10.2.1
 module load  cmake/3.21.1 
 
 # Load PETSC ENV
@@ -141,8 +112,8 @@ srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
 	
 echo 'Done'
 ```
---->
-# Building PETSc and ABLATE using GCC
+
+# Building PETSc and ABLATE using GCC (TOSS4)
 1. ssh onto Quartz and request node
   ```bash 
   ssh -l USERNAME quartz.llnl.gov
@@ -155,10 +126,9 @@ echo 'Done'
 
 2. Load the required modules
   ```bash
-  module load mkl/2019.0
-  module load valgrind/3.16.1
-  module load gcc/10.2.1
-  module load cmake/3.21.1
+  module load mkl/2022.1.0 
+  module load gcc/10.3.1-magic 
+  module load cmake/3.25.0
   ```
 
 3. Clone PETSc
@@ -170,7 +140,7 @@ echo 'Done'
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt-gcc  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-valgrind-dir=$VAL_DIR --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpif90 --download-kokkos
+  ./configure PETSC_ARCH=arch-ablate-opt  --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-blaslapack-dir=$MKLROOT  --with-debugging=0 --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos
 
   #Build PETSc following on screen directions
   ```  
