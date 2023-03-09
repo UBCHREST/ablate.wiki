@@ -23,7 +23,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
        # Configure debug PETSc
        ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos
 
-       # Configure debug PETSc with -fsanitize=address
+       # **OR** Configure debug PETSc with -fsanitize=address
        ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos COPTFLAGS="-Wall -Wwrite-strings -Wno-unknown-pragmas -fstack-protector -fno-stack-check -Qunused-arguments -fvisibility=hidden -g3 -O0 -fsanitize=address" CXXOPTFLAGS="-Wall -Wwrite-strings -Wno-strict-aliasing -Wno-unknown-pragmas -fstack-protector -fno-stack-check -fvisibility=hidden -g -O0  -std=gnu++17 -fsanitize=address"
 
 
@@ -34,6 +34,9 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
        ```bash   
        # Configure opt PETSc
 		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos
+
+       # **OR** Configure opt PETSc with  -fsanitize=address
+		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-p4est --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos COPTFLAGS="-Wall -Wwrite-strings -Wno-unknown-pragmas -fstack-protector -fno-stack-check -Qunused-arguments -fvisibility=hidden -g -O3 -O0 -fsanitize=address" CXXOPTFLAGS="-Wall -Wwrite-strings -Wno-strict-aliasing -Wno-unknown-pragmas -fstack-protector -fno-stack-check -fvisibility=hidden -g -O3  -std=gnu++17 -fsanitize=address"
 
        # Follow the on screen directions to make PETSc
        ```
