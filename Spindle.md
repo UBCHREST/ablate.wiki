@@ -1,4 +1,4 @@
-Spindle is program designed to improve performance of dynamic linking of HPC applications.  While small runs may not see much a benefit from using Spindle, it never degrades performance.  For running on Quartz, any run using more 43200 processing elements(1200 nodes with 36 PE per node), Spindle should be used. 
+Spindle is program designed to improve the performance of dynamic linking of HPC applications.  While small runs may not see much a benefit from using Spindle, it never degrades performance.  For running on Quartz, any run using more 43,200 processing elements(1200 nodes with 36 PE per node), Spindle should be used. 
 
 To use Spindle place the following command, on the same line and before srun in your SLURM script;
 ```bash
