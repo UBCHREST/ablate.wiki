@@ -108,11 +108,11 @@ mkdir tmp_$SLURM_JOBID
 cd tmp_$SLURM_JOBID
 
 ##### Launch parallel job using srun.  The number of processes should be at most 36*nodes
-srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
+srun -n36 /usr/workspace/USERNAME/ablateOpt/ablate --input $INPUT_FILE \
 	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 	
 echo 'Running with Spindle'
-spindle --location=/var/tmp/USERNAME srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
+spindle --location=/var/tmp/USERNAME srun -n36 /usr/workspace/USERNAMEablateOpt/ablate --input $INPUT_FILE \
 	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 
 echo 'Done'
@@ -230,7 +230,7 @@ srun -n36 /usr/workspace/USERNAME/ablateOpt/ablate --input $INPUT_FILE \
 	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 
 echo 'Running with Spindle'
-spindle --location=/var/tmp/USERNAME srun -n36 ~/ablateOpt/ablate --input $INPUT_FILE \
+spindle --location=/var/tmp/USERNAME srun -n36 /usr/workspace/USERNAME/ablateOpt/ablate --input $INPUT_FILE \
 	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 	
 echo 'Done'
