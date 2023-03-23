@@ -19,6 +19,7 @@
 
 3. Clone PETSc
   ```bash
+  cd /usr/workspace/USERNAME
   git clone https://gitlab.com/petsc/petsc.git
   cd petsc
   git checkout main
@@ -33,7 +34,7 @@
 
 5. Clone ABLATE
   ```bash
-  cd ~/
+  cd /usr/workspace/USERNAME
   # if using the latest main branch of ablate
   git clone https://github.com/UBCHREST/ablate.git
 
@@ -44,7 +45,7 @@
 6. Configure and Build
   ```bash
   # make petsc findable.  This needs to be run every time before ABLATE is built.
-  export PETSC_DIR="/g/g15/USERNAME/petsc" #UPDATE to the real path of petsc
+  export PETSC_DIR="/usr/workspace/USERNAME" #UPDATE to the real path of petsc
   export PETSC_ARCH="arch-ablate-opt-gcc" # arch-ablate-debug or arch-ablate-opt
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
@@ -91,7 +92,7 @@ module load gcc/10.2.1
 module load  cmake/3.21.1 
 
 # Load PETSC ENV
-export PETSC_DIR="/g/g15/USERNAME/petsc"
+export PETSC_DIR="/usr/workspace/USERNAME/petsc"
 export PETSC_ARCH="arch-ablate-opt-gcc" # arch-ablate-debug or arch-ablate-opt
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
@@ -133,7 +134,7 @@ echo 'Done'
 
 3. Clone PETSc
   ```bash
-  cd /p/lustre2/USERNAME
+  cd /usr/workspace/USERNAME
   git clone https://gitlab.com/petsc/petsc.git
   cd petsc
   git checkout main
@@ -148,7 +149,7 @@ echo 'Done'
 
 5. Clone ABLATE
   ```bash
-  cd /p/lustre2/USERNAME
+  cd /usr/workspace/USERNAME
   # if using the latest main branch of ablate
   git clone https://github.com/UBCHREST/ablate.git
 
@@ -159,7 +160,7 @@ echo 'Done'
 6. Configure and Build
   ```bash
   # make petsc findable.  This needs to be run every time before ABLATE is built.
-  export PETSC_DIR="/p/lustre2/USERNAME/petsc" #UPDATE to the real path of petsc
+  export PETSC_DIR="/usr/workspace/USERNAME" #UPDATE to the real path of petsc
   export PETSC_ARCH="arch-ablate-opt" # arch-ablate-debug or arch-ablate-opt
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
@@ -205,7 +206,7 @@ module load gcc/10.3.1-magic
 module load cmake/3.25.0
 
 # Load PETSC ENV
-export PETSC_DIR="/p/lustre2/USERNAME/petsc"
+export PETSC_DIR="/usr/workspace/USERNAME/petsc"
 export PETSC_ARCH="arch-ablate-opt" # arch-ablate-debug or arch-ablate-opt
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
@@ -221,7 +222,7 @@ mkdir tmp_$SLURM_JOBID
 cd tmp_$SLURM_JOBID
 
 ##### Launch parallel job using srun.  The number of processes should be at most 36*nodes
-srun -n36 /p/lustre2/USERNAME/ablateOpt/ablate --input $INPUT_FILE \
+srun -n36 /usr/workspace/USERNAME/ablateOpt/ablate --input $INPUT_FILE \
 	-yaml::environment::title flow_$SLURM_JOBID -yaml::timestepper::domain::faces [80,80]
 	
 echo 'Done'
