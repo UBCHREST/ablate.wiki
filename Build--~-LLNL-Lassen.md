@@ -11,8 +11,9 @@
 
 2. Load the required modules
   ```bash
-  module load clang/14.0.5 
-  module load cmake/3.23.1 
+  module load cmake/3.21.1
+  module load cuda/12
+  module load clang/13.0.1-gcc-8.3.1
   ```
 
 3. Clone PETSc
