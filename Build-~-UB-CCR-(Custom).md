@@ -137,7 +137,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
 
   # configure ablate
-  cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=off -B . -S ../ablate 
+  cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
 
   # build ablate
   cmake --build . -j -t ablate unitTests integrationTests
