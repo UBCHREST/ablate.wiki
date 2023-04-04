@@ -43,9 +43,9 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos --with-64-bit-indices=1
 
   #Build PETSc following on screen directions
-  ```  
+  ```
 
-4. Clone ABLATE
+6. Clone ABLATE
   ```bash
   # CD into the CHREST project space.
   cd /projects/academic/chrest/USERNAME
@@ -53,7 +53,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   git clone https://github.com/USERNAME/ablate.git
   ``` 
 
-5. Configure and Build ABLATE
+7. Configure and Build ABLATE
   ```bash
   # Create and move into an ablateOpt build directory
   mkdir /projects/academic/chrest/USERNAME/ablateOpt
@@ -70,6 +70,77 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
 
   # build ablate
   make -j 
+  
+  ```
+
+## Building PETSc and ABLATE using GCC and CUDA (Requires new Module System)
+1. ssh onto CCR and request a GPU node
+  ```bash 
+  ssh USERNAME@vortex.ccr.buffalo.edu
+  
+  salloc --qos=supporters --partition=general-compute   --job-name "InteractiveJob" --nodes=1 -C V100 --time=04:00:00  --gres-flags=disable-binding --exclusive
+  ```
+
+2. Load the required modules
+  ```bash
+  module load intel/20.2
+  module load intel-mpi/2020.2
+  module load gcc/10.2.0 
+  module load cuda/11.3.1 
+  module load cmake/3.22.3
+  export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+  ```
+
+3. Clone PETSc
+  ```bash
+  # CD into the CHREST project space.  You may need to create a user specific directory
+  cd /projects/academic/chrest/USERNAME
+
+  # Clone petsc in this directory
+  git clone https://gitlab.com/petsc/petsc.git
+  cd petsc
+  git checkout main
+  ```
+
+4. Configure/Build PETSc
+  ```bash
+    ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt-gpu --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --with-cuda --with-cuda-arch=70  --download-kokkos --with-64-bit-indices=1 --download-kokkos-commit=3.7.01 --with-cxx-dialect=17
+
+  #Build PETSc following on screen directions
+  ```
+
+5. Update NVCC_Wrapper
+   Update the nvcc_wraper ```/projects/academic/chrest/USERNAME/petsc/arch-ablate-opt-gpu/bin/nvcc_wrapper``` with the correct gpu arch such that ```default_arch="sm_70"```
+
+6. Clone ABLATE
+  ```bash
+  # CD into the CHREST project space.
+  cd /projects/academic/chrest/USERNAME
+
+  git clone https://github.com/USERNAME/ablate.git
+  ``` 
+
+7. Make ABLATE Build Directory
+  ```bash
+  # Create and move into an ablateOpt build directory
+  mkdir /projects/academic/chrest/USERNAME/ablateOpt
+  cd /projects/academic/chrest/USERNAME/ablateOpt
+  ```
+
+8. Configure and Build ABLATE
+  ```bash
+
+  # Every time ablate is built export the environment
+  export PETSC_DIR=/projects/academic/chrest/USERNAME/petsc  
+  export PETSC_ARCH=arch-ablate-opt-gpu
+  export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+
+  # configure ablate
+  cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=off -B . -S ../ablate 
+
+  # build ablate
+  cmake --build . -j -t ablate unitTests integrationTests
   
   ```
 
@@ -134,7 +205,7 @@ echo "current directory ="$PWD
 # Run all tests
 ctest
 ```
- 
+
 ##### Example Script to run ABLATE with input
  ```bash
 #!/bin/bash
