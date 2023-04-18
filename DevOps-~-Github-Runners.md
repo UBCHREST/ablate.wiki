@@ -45,4 +45,4 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
 ## Setup
 1. Install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 
-2. Check [NVIDIA Support](https://blog.roboflow.com/use-the-gpu-in-docker/)
+2. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
