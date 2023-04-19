@@ -1,7 +1,8 @@
 ## Introduction
 An overview of Livermore Computing Resources can be found on their [website](https://hpc.llnl.gov/about-us/livermore-computing-resources-overview). Details of building ABLATE for Quartz and Lassen is provided on separate with general tips below.
 
-* [Quartz](Build  ~ LLNL Lassen)
+* [Quartz](https://github.com/UBCHREST/ablate/wiki/Build-~-LLNL-Quartz)
+* [Lassen](https://github.com/UBCHREST/ablate/wiki/Build-~-LLNL-Lassen)
 
 ## Lustre File System
 Lustre is a high performance parallel distributed file system, developed under the Accelerated Strategic Computing Initiative and funded by the Department of Energy.  It is one of the most common parallel distributed file systems used by HPC clusters in the TOP500.  
