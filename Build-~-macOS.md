@@ -47,11 +47,11 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
     export PETSC_DIR="/path/to/petsc-install"
     ```
 ## Install TensorFlow (Optional)
-Some packages in ABLATE require that [TensorFlow](https://www.tensorflow.org) be available, specially the c library must be available.  For most systems this is available as a [download](https://www.tensorflow.org/install/lang_c), but can be build from source when not available (such as m1 macOS).  Follow the directions [Build from source](https://www.tensorflow.org/install/source) and [Install TensorFlow for C](https://www.tensorflow.org/install/lang_c) for step-by-step directions.  Specific condition should be paid to python and the python environment.  On macOS follow the [Getting Started](https://developer.apple.com/metal/tensorflow-plugin/) directions to setup the environment.
+Some packages in ABLATE require that [TensorFlow](https://www.tensorflow.org) be available, specially the c library must be available.  For most systems this is available as a [download](https://www.tensorflow.org/install/lang_c), but can be build from source when not available (such as m1 macOS).  Follow the directions [Build from source](https://www.tensorflow.org/install/source) and [Install TensorFlow for C](https://www.tensorflow.org/install/lang_c) for step-by-step directions.  Specific condition should be paid to python and the python environment.  On macOS follow the [Getting Started](https://developer.apple.com/metal/tensorflow-plugin/) directions to setup the environment and make sure to install full Xcode.
 
 When building tensor flow you may have to specify the macOS SDK Version like the following (depending upon installed version)
 ```
-bazel build --macos_sdk_version=14.3 //tensorflow/tools/lib_package:libtensorflow
+bazel build --macos_sdk_version=13.3 //tensorflow/tools/lib_package:libtensorflow
 ```
 
 Once TensorFlow is installed ablate must be reconfigured using cmake with the ```TENSORFLOW_DIR=/path/to/tensor/flow``` option.  The directory should be the directory with the include and library directories.  This can be set as an environmental variable (.bashrc, .profile, .zshrc, .etc) or passed to cmake configure directly ```-DENSORFLOW_DIR=/path/to/tensor/flow```. 
