@@ -11,9 +11,8 @@
 
 2. Load the required modules
   ```bash
-  module load mkl/2022.1.0 
   module load gcc/10.3.1-magic 
-  module load cmake/3.25.0
+  module load cmake/3.25.2
   ```
 
 3. Clone PETSc
@@ -85,7 +84,6 @@ This is a sample of running a provided example.  Adjust the paths/inputs for you
 
 ##### Load Required modules
 # gcc
-module load mkl/2022.1.0 
 module load gcc/10.3.1-magic 
 module load cmake/3.25.0
 
