@@ -10,11 +10,16 @@
   ```
 
 2. Load the required modules
+  * If using gcc
   ```bash
   module load gcc/10.3.1-magic 
   module load cmake/3.25.2
   ```
-
+  *  If using clang
+  ```bash
+  module load clang/14.0.6-magic
+  module load cmake/3.25.2
+  ```
 3. Clone PETSc
   ```bash
   cd /usr/workspace/USERNAME
@@ -86,6 +91,10 @@ This is a sample of running a provided example.  Adjust the paths/inputs for you
 # gcc
 module load gcc/10.3.1-magic 
 module load cmake/3.25.0
+
+# or clang
+# module load clang/14.0.6-magic
+# module load cmake/3.25.2
 
 # Load PETSC ENV
 export PETSC_DIR="/usr/workspace/USERNAME/petsc"
