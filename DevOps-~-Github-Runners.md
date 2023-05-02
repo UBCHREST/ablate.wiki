@@ -44,19 +44,20 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
 
 ## Setup
 1. Docker is already installed on the default image.  Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
-  /etc/docker/daemon.json
-  ```json
-  {
-    "data-root": "/mnt/docker-storage",
-    "default-runtime": "nvidia",
-    "runtimes": {
-        "nvidia": {
-            "path": "nvidia-container-runtime",
-            "runtimeArgs": []
-        }
+  
+    /etc/docker/daemon.json
+    ```json
+    {
+      "data-root": "/mnt/docker-storage",
+      "default-runtime": "nvidia",
+      "runtimes": {
+          "nvidia": {
+              "path": "nvidia-container-runtime",
+              "runtimeArgs": []
+          }
+      }
     }
-  }
-  ```
+    ```
 
 
 
