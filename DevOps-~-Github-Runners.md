@@ -40,9 +40,9 @@ docker run -d --restart always --name GitHub-runner-01 \
 ```  
 See [Create GitHub personal access token](https://github.com/myoung34/docker-github-actions-runner#create-github-personal-access-token) for creating a PAT.
 
-# Linux NVIDIA GPU
+# Linux NVIDIA GPU Jetson Orin Nano
 
 ## Setup
-1. Install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
+1. Docker is already installed on the default image.  Set Nvidia at the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
 
 2. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
