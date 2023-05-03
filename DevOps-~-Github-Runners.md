@@ -43,7 +43,9 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
 # Linux NVIDIA GPU Jetson Orin Nano
 
 ## Setup
-1. Docker is already installed on the default image.  Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
+1. Docker is already installed on the default image.  [Setup Docker to run without sudo/root.](https://docs.docker.com/engine/install/linux-postinstall/)
+
+2. Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
   
     /etc/docker/daemon.json
     ```json
