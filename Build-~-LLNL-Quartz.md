@@ -136,7 +136,7 @@ ssh -X quartz.llnl.gov
 3. Once connected to quartz open visit using the commands `/usr/gapps/visit/bin/visit`. Using a `-v` flag followed by a version number will allow selection from a few installed version of VisIt. Available VisIt versions are listed by their version number within the `/usr/gapps/visit/bin/visit` directory. A sample version selection is shown below. After launching, follow the on-screen directions to select a queue.  Additional details can be found in [LLNL's VisIt Documentation](https://hpc.llnl.gov/software/visualization-software/visit)
 
 ```bash
-/usr/gapps/visit/bin/visit -v 3.3.0
+/usr/gapps/visit/bin/visit -v 3.3.3
 ```
 
 4. VisIt can now be used similar to local installs. 
