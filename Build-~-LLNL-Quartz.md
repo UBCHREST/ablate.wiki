@@ -1,4 +1,4 @@
-# Building PETSc and ABLATE using GCC (TOSS4)
+# Building PETSc and ABLATE (TOSS4)
 1. ssh onto Quartz and request node
   ```bash 
   ssh -l USERNAME quartz.llnl.gov
