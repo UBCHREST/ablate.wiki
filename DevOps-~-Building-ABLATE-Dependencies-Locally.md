@@ -18,6 +18,9 @@ When testing for PETSc or other dependencies api changes it is often useful to b
    | CC | c complier | gcc,clang |
    | CXX | c++ complier | g++,clang++ |
    | Index64Bit | enables [–with-64-bit-indices](https://petsc.org/main/docs/manualpages/Sys/PetscInt/) flag in PETSc | 0,1 |
+   | DEBUGFLAGS | optional debug build flags | "-g -O0" |
+   | OPTFLAGS | optional opt build flags | "-g -O" |
+
 3. Build ABLATE Dependency Image   
    1. Within the ablate directory build the ablateDepencyFile using the new petsc-build image
    ```bash
