@@ -30,7 +30,7 @@
 
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt --with-debugging=0 --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps  --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos --with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/
+  ./configure PETSC_ARCH=arch-ablate-opt --with-debugging=0 --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps  --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos --with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ --download-kokkos-commit=3.7.01
 
   #Build PETSc following on screen directions
   ```  
