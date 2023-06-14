@@ -49,6 +49,8 @@ When building tensor flow you may have to specify the macOS SDK Version like the
 bazel build --macos_sdk_version=13.3 //tensorflow/tools/lib_package:libtensorflow
 ```
 
+There is also a bug with the latest version of tensor flow and macOS, see [https://github.com/tensorflow/tensorflow/issues/60179](https://github.com/tensorflow/tensorflow/issues/60179)
+
 Once TensorFlow is installed ablate must be reconfigured using cmake with the ```TENSORFLOW_DIR=/path/to/tensor/flow``` option.  The directory should be the directory with the include and library directories.  This can be set as an environmental variable (.bashrc, .profile, .zshrc, .etc) or passed to cmake configure directly ```-DENSORFLOW_DIR=/path/to/tensor/flow```. 
 
 ## Build ABLATE
