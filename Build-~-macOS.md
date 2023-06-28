@@ -21,7 +21,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    1. Configure PETSc with the following options from the petsc directory to build the debug configuration.  Visit the [ABLATE wiki](https://github.com/UBCHREST/ablate/wiki) for OS specific commands.  Run the following make command.
        ```bash
        # Configure debug PETSc
-       ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos
+       ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
 
      
        # Follow the on screen directions to make PETSc
@@ -30,7 +30,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    2. Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
        # Configure opt PETSc
-		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos
+		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
 
 
        # Follow the on screen directions to make PETSc
