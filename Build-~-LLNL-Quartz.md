@@ -15,6 +15,11 @@
   module load clang/14.0.6-magic
   module load cmake/3.25.2
   ```
+  * if using intel
+  ```bash
+  module load module load intel-classic/2021.6.0-magic
+  module load cmake/3.25.2
+  ```
   * If using gcc
   ```bash
   module load gcc/10.3.1-magic 
@@ -88,13 +93,17 @@ This is a sample of running a provided example.  Adjust the paths/inputs for you
 #SBATCH -A sunyb
 
 ##### Load Required modules
-# or clang
-# module load clang/14.0.6-magic
+# clang
+module load clang/14.0.6-magic
+module load cmake/3.25.2
+
+# or intel
+# module load module load intel-classic/2021.6.0-magic
 # module load cmake/3.25.2
 
-# gcc
-module load gcc/10.3.1-magic 
-module load cmake/3.25.0
+# or gcc
+# module load gcc/10.3.1-magic 
+# module load cmake/3.25.0
 
 
 # Load PETSC ENV
