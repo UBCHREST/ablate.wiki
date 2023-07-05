@@ -17,7 +17,7 @@
   ```
   * if using intel
   ```bash
-  module load module load intel-classic/2021.6.0-magic
+  module load intel-classic/2021.6.0-magic
   module load cmake/3.25.2
   ```
   * If using gcc
