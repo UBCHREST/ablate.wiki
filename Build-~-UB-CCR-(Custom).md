@@ -74,6 +74,8 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   ```
 
 ## Building PETSc and ABLATE using GCC and CUDA (Requires new Module System)
+0. Make sure you are using the new module system (https://docs.ccr.buffalo.edu/en/latest/software/modules/)
+
 1. ssh onto CCR and request a GPU node
   ```bash 
   ssh USERNAME@vortex.ccr.buffalo.edu
