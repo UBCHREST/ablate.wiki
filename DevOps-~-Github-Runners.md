@@ -61,6 +61,12 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
     }
     ```
 
+3. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
 
-
-2. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
+4. Build build
+```bash
+export DOCKER_BUILDKIT=1
+docker build --platform=local -o . git://github.com/docker/buildx
+mkdir -p ~/.docker/cli-plugins
+mv buildx ~/.docker/cli-plugins/docker-buildx
+```
