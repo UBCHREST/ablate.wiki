@@ -43,6 +43,8 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
 # Linux NVIDIA GPU Jetson Orin Nano
 
 ## Setup
+0. Setup the Jetson Orin Nano to boot from the SSD (https://www.youtube.com/watch?v=Ucg5Zqm9ZMk)
+
 0. Install the latest version of [Docker](https://docs.docker.com/engine/install/ubuntu/)
 
 1. [Setup Docker to run without sudo/root.](https://docs.docker.com/engine/install/linux-postinstall/)
