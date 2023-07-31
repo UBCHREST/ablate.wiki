@@ -52,7 +52,7 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
     ![image](https://github.com/UBCHREST/ablate/assets/75279702/05b39d72-b693-4d65-acf3-802470522c70)
 
 
-2. Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
+3. Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
   
     /etc/docker/daemon.json
     ```json
@@ -68,12 +68,6 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
     }
     ```
 
-3. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
+4. Install [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-docker)
 
-4. Build build
-```bash
-export DOCKER_BUILDKIT=1
-docker build --platform=local -o . git://github.com/docker/buildx
-mkdir -p ~/.docker/cli-plugins
-mv buildx ~/.docker/cli-plugins/docker-buildx
-```
+5. (Optional) Test the configuration with [L4T](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/l4t-jetpack) without the runtime specifically set.
