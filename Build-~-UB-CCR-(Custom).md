@@ -40,7 +40,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
 
 4. Configure/Build PETSc
   ```bash
-  ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos --with-64-bit-indices=1
+  ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos --with-64-bit-indices=1 --download-kokkos-commit=3.7.01
 
   #Build PETSc following on screen directions
   ```
