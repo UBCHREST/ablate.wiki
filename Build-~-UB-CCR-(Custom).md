@@ -10,7 +10,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
 
 1. These directions assume that you have access to the CHREST project spaces on CCR.
 
-## Building PETSc and ABLATE using GCC
+## Building PETSc and ABLATE using GCC (Old module system)
 1. ssh onto CCR and request node
   ```bash 
   ssh USERNAME@vortex.ccr.buffalo.edu
@@ -73,7 +73,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   
   ```
 
-## Building PETSc and ABLATE using GCC and CUDA 
+## Building PETSc and ABLATE using GCC and CUDA (Old module system)
 1. ssh onto CCR and request a GPU node
   ```bash 
   ssh USERNAME@vortex.ccr.buffalo.edu
