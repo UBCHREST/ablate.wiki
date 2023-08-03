@@ -4,11 +4,18 @@ When testing for PETSc or other dependencies api changes it is often useful to b
     - [Docker desktop](https://www.docker.com) 
     - [Colima - container runtimes on macOS (and Linux) with minimal setup](https://github.com/abiosoft/colima)
 
-2. Building Petsc-Docker
+2. Build the CHREST BaseImage
+   1. Clone [chrest-base-image](https://github.com/UBCHREST/chrest-base-image)
+   2. From cloned chrest-base-image directory build the chrest-base-image image
+   ```bash
+   docker buildx build . --file Dockerfile --tag=chrest-base-image-local
+   ```
+
+3. Building Petsc-Docker
    1. Clone [petcs-docker](https://github.com/UBCHREST/petsc-docker)
    2. From cloned pets-docker directory build the petsc-docker image
    ```bash
-   docker build . --file Dockerfile --tag=petsc-build-local
+   docker buildx build . --file Dockerfile --tag=petsc-build-local
    ```
    3. The following build arguments can be set when building using the ```--build-arg argument_name=value```
 
@@ -21,12 +28,12 @@ When testing for PETSc or other dependencies api changes it is often useful to b
    | DEBUGFLAGS | optional debug build flags | "-g -O0" |
    | OPTFLAGS | optional opt build flags | "-g -O" |
 
-3. Build ABLATE Dependency Image   
+4. Build ABLATE Dependency Image   
    1. Within the ablate directory build the ablateDepencyFile using the new petsc-build image
    ```bash
    docker build . --file DockerDependencyFile --tag=ablate-dependencies-local --build-arg PETSC_BASE_IMAGE=petsc-build-local
    ```
-4. Build and test ABLATE Test File
+5. Build and test ABLATE Test File
    1. Within the ablate directory build the AblateTestFile using the new dependency image
    ```bash
    docker build -t ablate_testing_image-local -f DockerTestFile . --build-arg ABLATE_DEPENDENCY_IMAGE=ablate-dependencies-local
