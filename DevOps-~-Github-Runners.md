@@ -6,10 +6,12 @@ The setup required to run a Mac as a GitHub runner for CHREST
    ```bash
    brew install colima
    brew install docker docker-compose
-   mkdir -p ~/.docker/cli-plugins
-   ln -sfn /opt/homebrew/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
+   # follow the on screen instructions for docker-compose
+
+   brew install docker-buildx
+   # Follow the caveats mentioned in the install instructions for buildx
    ```
-  
+ 
 2. Start Colima with increased parameters
    ```
    # starts colima with 4 cores, 12 GB of memory, and 300GB of disk space
