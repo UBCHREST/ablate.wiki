@@ -8,14 +8,14 @@ When testing for PETSc or other dependencies api changes it is often useful to b
    1. Clone [chrest-base-image](https://github.com/UBCHREST/chrest-base-image)
    2. From cloned chrest-base-image directory build the chrest-base-image image
    ```bash
-   docker buildx build . --file Dockerfile --tag=chrest-base-image-local
+   docker buildx build . --file Dockerfile --tag=chrest-base-image-local --load
    ```
 
 3. Building Petsc-Docker
    1. Clone [petcs-docker](https://github.com/UBCHREST/petsc-docker)
    2. From cloned pets-docker directory build the petsc-docker image
    ```bash
-   docker buildx build . --file Dockerfile --tag=petsc-build-local --build-arg CHREST_BASE_IMAGE=chrest-base-image-local
+   docker buildx build . --file Dockerfile --tag=petsc-build-local --build-arg CHREST_BASE_IMAGE=chrest-base-image-local --load
    ```
    3. The following build arguments can be set when building using the ```--build-arg argument_name=value```
 
