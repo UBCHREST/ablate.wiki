@@ -47,14 +47,9 @@ See [Create GitHub personal access token](https://github.com/myoung34/docker-git
 ## Setup
 0. Setup the Jetson Orin Nano to boot from the SSD (https://www.youtube.com/watch?v=Ucg5Zqm9ZMk)
 
-0. Install the latest version of [Docker](https://docs.docker.com/engine/install/ubuntu/)
+1. Install the latest version of [Docker](https://docs.docker.com/engine/install/ubuntu/)
 
-1. [Setup Docker to run without sudo/root.](https://docs.docker.com/engine/install/linux-postinstall/)
-
-2. Setup Ubuntu to auto-mount SSD in ```Disks```
-
-    ![image](https://github.com/UBCHREST/ablate/assets/75279702/05b39d72-b693-4d65-acf3-802470522c70)
-
+2. [Setup Docker to run without sudo/root.](https://docs.docker.com/engine/install/linux-postinstall/)
 
 3. Set Nvidia as the [default docker runtime](https://medium.com/@jgleeee/building-docker-images-that-require-nvidia-runtime-environment-1a23035a3a58)
   
