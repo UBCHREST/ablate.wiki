@@ -21,6 +21,17 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
     
        # Follow the on screen directions to make PETSc
        ```
+   To build with ASAN
+      ```bash
+       # Configure debug PETSc
+       ./configure PETSC_ARCH=arch-ablate-debug COPTFLAGS="-g3 -O0 -fsanitize=address" CXXOPTFLAGS="-g -O0 -fsanitize=address" --download-mpich --download-fblaslapack --download-ctetgen --download-tetgen \
+            --download-egads --download-fftw --download-hdf5 --download-metis \
+            --download-ml --download-mumps --download-p4est \
+            --download-parmetis --download-scalapack \
+            --download-slepc --download-suitesparse --download-superlu_dist \
+            --download-triangle --with-slepc --download-zlib --with-libpng --download-opencascade --download-cmake --download-kokkos --download-kokkos-commit=3.7.01
+      ```
+
 
    2. Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
