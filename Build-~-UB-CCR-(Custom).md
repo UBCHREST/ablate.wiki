@@ -81,8 +81,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
 
 2. Load the required modules
   ```bash
-  module load intel/2022.00
-  module load cmake/3.22.1 
+  module load foss
   export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
   ```
 
