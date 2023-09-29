@@ -79,14 +79,19 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   ssh USERNAME@vortex.ccr.buffalo.edu
   ```
 
-2. Load the required modules
+2. Log into a Compile Node
+  ```bash
+  ssh compile
+  ```
+
+3. Load the required modules
   ```bash
   module load foss
   module load cmake
   export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
   ```
 
-3. Clone PETSc
+4. Clone PETSc
   ```bash
   # CD into the CHREST project space.  You may need to create a user specific directory
   cd /projects/academic/chrest/USERNAME
@@ -97,7 +102,7 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
   git checkout main
   ```
 
-4. Configure/Build PETSc
+5. Configure/Build PETSc
   ```bash
   ./configure --with-debugging=0 --PETSC_ARCH=arch-ablate-opt --download-ctetgen  --download-tetgen --download-egads --download-metis --download-mumps --download-netcdf --download-p4est --download-parmetis --download-pnetcdf --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle  --download-hdf5 --with-gdb --with-libpng --download-zlib --download-opencascade  --download-kokkos --with-64-bit-indices=1 --download-kokkos-commit=3.7.01
 
