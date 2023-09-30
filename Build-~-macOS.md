@@ -9,7 +9,7 @@
 2. It is recommended to use a package manager to install other prerequisites.  The following directions will assume [Homebrew](https://brew.sh) has been installed, but alternative methods could be used.
 3. Install prerequisites
   ```bash
-  brew install cmake autoconf automake libtool libpng gfortran pkg-config clang-format llvm
+  brew install cmake autoconf automake libtool libpng gfortran pkg-config clang-format
   ```
 
 ## Install PETSc
