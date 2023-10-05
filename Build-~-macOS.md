@@ -10,8 +10,8 @@
 3. Install prerequisites
   ```bash
   brew install cmake autoconf automake libtool libpng pkg-config clang-format
-  brew install -sv gcc
   ```
+4. There is a bug on mac 15.0 that prevents gcc/gfortran from working.  Please uninstall if previously installed and fortran components in PETSc cannot be used.  ```brew uninstall gcc```
 
 ## Install PETSc
 PETSc can be built in two primary configurations, optimized/release and debug.  In short, the debug build makes it easier to debug but is slower.  The release/optimized build is faster to execute.  Microsoft provides a more detailed overview of the [differences](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations). The framework requires that PETSc be configured and built with additional options/modules.  Detailed instructions for installing PETSc are available at [petsc.org](https://petsc.org/release/install/), but an abbreviated guide is provided for convenience.  Check [petsc.org](https://petsc.org/release/install/) for additional configuration and compiler flags specific to your system.  
@@ -22,7 +22,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    1. Configure PETSc with the following options from the petsc directory to build the debug configuration.  Visit the [ABLATE wiki](https://github.com/UBCHREST/ablate/wiki) for OS specific commands.  Run the following make command.
        ```bash
        # Configure debug PETSc
-       ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
+       ./configure PETSC_ARCH=arch-ablate-debug --with-debugging=1 --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen  --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-parmetis --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --with-slepc --download-zlib  --download-libpng --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
 
      
        # Follow the on screen directions to make PETSc
@@ -31,7 +31,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
    2. Configure PETSc with the following options from the petsc directory to build the release configuration.  Run the following make command.
        ```bash   
        # Configure opt PETSc
-		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-mumps --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
+		./configure PETSC_ARCH=arch-ablate-opt  --with-debugging=0  --download-mpich --download-mpich-configure-arguments=--disable-two-level-namespace --download-ctetgen  --download-tetgen --download-egads --download-fftw --download-hdf5 --download-metis --download-ml --download-parmetis --download-slepc --download-suitesparse --download-superlu_dist  --download-triangle --with-slepc --download-zlib  --download-libpng  --download-opencascade --download-kokkos --download-kokkos-commit=3.7.01
 
 
        # Follow the on screen directions to make PETSc
