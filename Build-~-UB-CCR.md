@@ -16,7 +16,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   ssh compile
   ```
 
-2. Download the easy build file 
+2. Download the easy build file specific to CCR and the toolchain from (ablte.dev/content/installation/ConfigFile.html)
   ```bash 
   ssh USERNAME@vortex.ccr.buffalo.edu
   ssh compile
