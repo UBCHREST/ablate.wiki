@@ -16,8 +16,20 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   ssh compile
   ```
 
-2. Download the easy build file specific to CCR and the toolchain from (ablte.dev/content/installation/ConfigFile.html)
-  ```bash 
-  ssh USERNAME@vortex.ccr.buffalo.edu
-  ssh compile
+2. Download the easy build file specific to CCR and the toolchain from (ablte.dev/content/installation/ConfigFile.html) to CCR.  
+
+3. Build PETSc using the EasyBuild file.  This may take some time.
+  ```bash
+  module load easybuild
+  # Update the PETSC easy build file name with the latest
+  eb PETSC-xxx-yyy.eb --ignore-checksums -f
+  ```
+
+## Building ABLATE from source.  This method can be used to build ABLATE from custom source files.
+1. Load the PETSc Module
+  ```bash
+  # Load the correct toolchain, foss/2021b is shown as an example
+  module load foss/2021b
+  # Load the latest petsc
+  module load petsc 
   ```
