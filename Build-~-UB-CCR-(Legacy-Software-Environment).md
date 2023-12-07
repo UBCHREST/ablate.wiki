@@ -10,6 +10,8 @@ The University at Buffalo Center for Computational Research [(CCR)](http://www.b
 
 1. These directions assume that you have access to the CHREST project spaces on CCR.
 
+2. The Old Module System [Legacy Software Environment](https://docs.ccr.buffalo.edu/en/latest/software/modules/) is deprecated.  The new environment is encouraged. 
+
 ## Building PETSc and ABLATE using GCC (Old module system)
 1. ssh onto CCR and request node
   ```bash 
