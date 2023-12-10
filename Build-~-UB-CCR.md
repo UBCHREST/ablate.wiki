@@ -42,7 +42,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   git clone https://github.com/USERNAME/ablate.git
   ``` 
 
-7. Configure and Build ABLATE
+3. Configure and Build ABLATE
   ```bash
   # Create and move into an ablateOpt build directory
   mkdir /projects/academic/chrest/USERNAME/ablateOpt
@@ -60,8 +60,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   
   ```
 
-
-##### Script to run all framework tests (ablateTest.sbatch)
+4. Script to run all framework tests (ablateTest.sbatch)
 
 ```bash
 #!/bin/sh
@@ -111,7 +110,7 @@ echo "current directory ="$PWD
 ctest
 ```
 
-##### Example Script to run ABLATE with input
+5. Example Script to run ABLATE with input
  ```bash
 #!/bin/bash
 #SBATCH --partition=debug --qos=debug
