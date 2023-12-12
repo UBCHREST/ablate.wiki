@@ -44,42 +44,6 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   ```
 
 
-
-1. Load the PETSc Module
-  ```bash
-  # Load the correct toolchain, foss/2021b is shown as an example
-  module load foss/2021b
-  # Load the latest petsc
-  module load petsc 
-  ```
-
-2. Clone ABLATE
-  ```bash
-  # CD into the CHREST project space.
-  cd /projects/academic/chrest/USERNAME
-
-  git clone https://github.com/USERNAME/ablate.git
-  ``` 
-
-3. Configure and Build ABLATE
-  ```bash
-  # Create and move into an ablateOpt build directory
-  mkdir /projects/academic/chrest/USERNAME/ablateOpt
-  cd /projects/academic/chrest/USERNAME/ablateOpt
-
-  # Every time ablate is built export the environment
-  export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
-  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
-
-  # configure ablate
-  cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
-
-  # build ablate
-  make -j 8
-  
-  ```
-
-
 ## Building ABLATE from source.  This method can be used to build ABLATE from custom source files.
 
 0. ssh onto CCR and request a compile node if not already connected
@@ -112,7 +76,8 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
 
   # Every time ablate is built export the environment
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
-  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
+  export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"
+  export CXX_ADDITIONAL_FLAGS="-L$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTFLEXIBLAS/lib64"
 
   # configure ablate
   cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
