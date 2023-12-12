@@ -75,7 +75,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
 
   # build ablate
-  make -j 
+  make -j 8
   
   ```
 
