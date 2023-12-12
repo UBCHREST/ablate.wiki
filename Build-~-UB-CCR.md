@@ -26,7 +26,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   ```
 
 
-## Building Release Version ABLATE using EasyBuild.  This method can be used to build the latest version of ABLATE.
+## Building Release Version ABLATE using EasyBuild.  This method can be used to build the latest version of ABLATE. This is not complete yet.
 
 0. ssh onto CCR and request a compile node if not already connected
   ```bash 
@@ -77,7 +77,7 @@ CCR uses EasyBuild for building software.  ABLATE publishes an ABLATE specific E
   # Every time ablate is built export the environment
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"
-  export CXX_ADDITIONAL_FLAGS="-L$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTFLEXIBLAS/lib64"
+  export CXX_ADDITIONAL_FLAGS="-L$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTGCCCORE/lib64 -Wl,-rpath -Wl,$EBROOTFLEXIBLAS/lib"
 
   # configure ablate
   cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate 
