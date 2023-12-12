@@ -123,9 +123,6 @@ export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"
 NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
 echo NPROCS=$NPROCS
 
-# The PMI library is necessary for srun
-export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-
 # Tell the tests what mpi command to use
 export TEST_MPI_COMMAND=srun
 
@@ -164,9 +161,6 @@ module load petsc
 # The initial srun will trigger the SLURM prologue on the compute nodes.
 NPROCS=`srun --nodes=${SLURM_NNODES} bash -c 'hostname' |wc -l`
 echo NPROCS=$NPROCS
-
-# The PMI library is necessary for srun
-export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
 
 # setup petsc
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
