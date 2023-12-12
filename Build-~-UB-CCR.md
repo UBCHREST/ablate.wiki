@@ -172,7 +172,7 @@ cd tmp_$SLURM_JOBID
 
 # Run ABLATE with Input
 echo "Start Time " `date +%s`
-srun -n $NPROCS  ablate --input /panasas/scratch/grp-chrest/example.yaml -yaml::environment::title example_$SLURM_JOBID
+srun -n $NPROCS  /projects/academic/chrest/USERNAME/ablateOpt/ablate --input /panasas/scratch/grp-chrest/example.yaml -yaml::environment::title example_$SLURM_JOBID
 
 echo "End Time " `date +%s`
 ```
