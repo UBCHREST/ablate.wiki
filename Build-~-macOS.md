@@ -11,7 +11,7 @@
   ```bash
   brew install cmake autoconf automake libtool libpng pkg-config clang-format
   ```
-4. There is a bug on mac 15.0 that prevents gcc/gfortran from working.  Please uninstall if previously installed and fortran components in PETSc cannot be used.  ```brew uninstall gcc```
+4. There is a bug on macOS 14.0 and later that prevents gcc/gfortran from working.  Please uninstall if previously installed and fortran components in PETSc cannot be used:  ```brew uninstall gcc```. If there is refusal to uninstall gcc because it is required by other libraries (like numpy), you can override this with ```brew uninstall --ignore-dependencies gcc```.
 
 ## Install PETSc
 PETSc can be built in two primary configurations, optimized/release and debug.  In short, the debug build makes it easier to debug but is slower.  The release/optimized build is faster to execute.  Microsoft provides a more detailed overview of the [differences](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations). The framework requires that PETSc be configured and built with additional options/modules.  Detailed instructions for installing PETSc are available at [petsc.org](https://petsc.org/release/install/), but an abbreviated guide is provided for convenience.  Check [petsc.org](https://petsc.org/release/install/) for additional configuration and compiler flags specific to your system.  
