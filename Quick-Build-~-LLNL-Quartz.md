@@ -84,3 +84,5 @@ export ZERORK_DIR=${PWD}
 cd ../
 
   ```
+
+If you are using this build make sure to load in the right mkl in your running script. 
