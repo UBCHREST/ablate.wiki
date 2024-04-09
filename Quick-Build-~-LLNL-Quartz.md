@@ -20,16 +20,7 @@ module load cmake mkl hdf5-parallel
 export CC=mpicc CXX=mpicxx FC=mpif90
 export CMAKE_BUILD_PARALLEL_LEVEL=36
 
-  #git clone https://github.com/llnl/zero-rk.git
-  #cd zero-rk
-  #mkdir build
-  #cd build
-#cmake ../ -DCMAKE_INSTALL_PREFIX=../../zerork -DCMAKE_BUILD_TYPE=Release
-#make -j36 install
-#cd ../../zerork
-#export ZERORK_DIR=${PWD}
-#cd ../
-
+# clone petsc
 git clone https://gitlab.com/petsc/petsc.git
 cd petsc
 git checkout main
@@ -37,6 +28,7 @@ git checkout main
 export PETSC_DIR="$PWD"
 export PETSC_ARCH="arch-ablate-opt"
 
+# configure pets in parallel
 ./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90 \
 	--with-make-np=36 \
 	--with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ \
@@ -47,18 +39,25 @@ export PETSC_ARCH="arch-ablate-opt"
 	--download-opencascade --download-zlib --with-libpng --with-64-bit-indices=1 --download-kokkos \
         --download-kokkos-commit=3.7.01
 
+# make petsc
 make -j36  all
 
 cd ../
 
+# clone ablate
+
+#latest ablate:
+# git clone https://github.com/UBCHREST/ablate.git
+
+#ablate with zerork:
 git clone https://github.com/kolosret/ablate.git
 cd ablate
 git checkout zerork
 cd ../
 
-
 export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 
+# configure and build ablate
 mkdir ablateOpt
 cd ablateOpt
 cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
@@ -69,3 +68,4 @@ make -j36
 
 
   ```
+If you want to test ablate
