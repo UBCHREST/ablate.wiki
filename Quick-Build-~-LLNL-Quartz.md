@@ -1,0 +1,71 @@
+# This is a parallel build for PETSC and ABLATE on Quartz (TOSS4) with gcc.
+1. ssh onto Quartz and request node and create a build_quartz.sh file
+  ```bash 
+  ssh -l USERNAME quartz.llnl.gov
+
+  nano build_quartz.sh
+
+  ```
+2. copy the following content into the file
+  ```bash
+  #!/bin/bash
+  #SBATCH -N 1
+#SBATCH -J ablateBuild
+#SBATCH -t 02:00:00
+#SBATCH -p pbatch
+#SBATCH -A sunyb
+
+module load gcc/10.3.1-magic
+module load cmake mkl hdf5-parallel
+export CC=mpicc CXX=mpicxx FC=mpif90
+export CMAKE_BUILD_PARALLEL_LEVEL=36
+
+  #git clone https://github.com/llnl/zero-rk.git
+  #cd zero-rk
+  #mkdir build
+  #cd build
+#cmake ../ -DCMAKE_INSTALL_PREFIX=../../zerork -DCMAKE_BUILD_TYPE=Release
+#make -j36 install
+#cd ../../zerork
+#export ZERORK_DIR=${PWD}
+#cd ../
+
+git clone https://gitlab.com/petsc/petsc.git
+cd petsc
+git checkout main
+
+export PETSC_DIR="$PWD"
+export PETSC_ARCH="arch-ablate-opt"
+
+./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90 \
+	--with-make-np=36 \
+	--with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ \
+	--download-hdf5 \
+        --with-debugging=0 --download-ctetgen --download-tetgen --download-egads \
+	--download-metis --download-mumps --download-parmetis --download-scalapack \
+	--download-slepc --download-suitesparse --download-superlu_dist --download-triangle \
+	--download-opencascade --download-zlib --with-libpng --with-64-bit-indices=1 --download-kokkos \
+        --download-kokkos-commit=3.7.01
+
+make -j36  all
+
+cd ../
+
+git clone https://github.com/kolosret/ablate.git
+cd ablate
+git checkout zerork
+cd ../
+
+
+export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
+
+mkdir ablateOpt
+cd ablateOpt
+cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
+make -j36
+
+#export TEST_MPI_COMMAND=srun
+#ctest -j4
+
+
+  ```
