@@ -63,9 +63,24 @@ cd ablateOpt
 cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
 make -j36
 
+# For running the tests
 #export TEST_MPI_COMMAND=srun
 #ctest -j4
 
 
   ```
-If you want to test ablate
+
+Building zerork separately either in debug mode or from your own fork
+
+  ```bash
+git clone https://github.com/llnl/zero-rk.git
+cd zero-rk
+mkdir build
+cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=../../zerork -DCMAKE_BUILD_TYPE=Release  #or with -DCMAKE_BUILD_TYPE=Debug
+make -j36 install
+cd ../../zerork
+export ZERORK_DIR=${PWD}
+cd ../
+
+  ```
