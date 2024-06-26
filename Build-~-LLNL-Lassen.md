@@ -71,7 +71,7 @@ make -j40  all
   # configure
   mkdir ablateOpt
   cd ablateOpt
-  cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_GPU=ON -DBLAS_LIBRARIES:STRING=${BLAS_LIBRARIES} -B . -S ../ablate
+  cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_GPU=ON -ABLATE_GPU=CUDA -DBLAS_LIBRARIES:STRING=${BLAS_LIBRARIES} -B . -S ../ablate
   
   # make
   make -j40
