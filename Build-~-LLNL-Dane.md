@@ -1,7 +1,7 @@
 # Building PETSc and ABLATE (TOSS4)
-1. ssh onto Quartz and request node
+1. ssh onto Dane and request node
   ```bash 
-  ssh -l USERNAME quartz.llnl.gov
+  ssh -l USERNAME dane.llnl.gov
   
   # Get on to a compute node
   #https://hpc.llnl.gov/training/tutorials/livermore-computing-psaap3-quick-start-tutorial
@@ -78,7 +78,7 @@ Writing files from ablate built in /usr/workspace/ is not easy so it is recommen
   ``` 
 
 8. Running simulation
-This is a sample of running a provided example.  Adjust the paths/inputs for your simulation or change the pool.  Jobs limits can be found by entering the `news job.lim.quartz` command on quartz.
+This is a sample of running a provided example.  Adjust the paths/inputs for your simulation or change the pool.  Jobs limits can be found by entering the `news job.lim.dane` command on dane.
 
 ```bash
 #!/bin/bash
