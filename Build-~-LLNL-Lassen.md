@@ -27,7 +27,9 @@
   ```bash
   git clone https://gitlab.com/petsc/petsc.git
   cd petsc
-  git checkout main
+  git checkout 51e57fa91456fab6fbb6935b9d010eeb7ae5234e
+
+
   export PETSC_DIR="$PWD"
   export PETSC_ARCH="arch-ablate-opt"
   export CMAKE_BUILD_PARALLEL_LEVEL=40
