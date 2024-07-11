@@ -58,13 +58,17 @@ make -j40  all
   ```bash
   cd ../
   # if using the latest main branch of ablate
-  # git clone https://github.com/UBCHREST/ablate.git
+  git clone https://github.com/UBCHREST/ablate.git
+  cd ablate
+  cd ../
 
   # Zerork fork
-  git clone https://github.com/kolosret/ablate.git
-  cd ablate
-  git checkout zerork_cuda
-  cd ../
+  # git clone https://github.com/kolosret/ablate.git
+  
+  #  git checkout zerork_cuda
+  
+
+
   ```
 
 6. Configure and Build
