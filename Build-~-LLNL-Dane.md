@@ -134,15 +134,15 @@ echo 'Done'
 ```
 
 # Visualizing with VisIt
-The best way to visualize ABLATE results on Quartz is with the LLNL virtual server and VisIt.
+The best way to visualize ABLATE results on Dane is with the LLNL virtual server and VisIt.
 1. Setup your local VNC client and connect to the vnc sever following these [directions](https://hpc.llnl.gov/software/visualization-software/vnc-realvnc).
 
-2. Once connected, in your VNC client open the Linux terminal and ssh onto quartz 
+2. Once connected, in your VNC client open the Linux terminal and ssh onto dane 
 ```bash
-ssh -X quartz.llnl.gov
+ssh -X dane.llnl.gov
 ```
 
-3. Once connected to quartz open visit using the commands `/usr/gapps/visit/bin/visit`. Using a `-v` flag followed by a version number will allow selection from a few installed version of VisIt. Available VisIt versions are listed by their version number within the `/usr/gapps/visit/bin/visit` directory. A sample version selection is shown below. After launching, follow the on-screen directions to select a queue.  Additional details can be found in [LLNL's VisIt Documentation](https://hpc.llnl.gov/software/visualization-software/visit)
+3. Once connected to dane open visit using the commands `/usr/gapps/visit/bin/visit`. Using a `-v` flag followed by a version number will allow selection from a few installed version of VisIt. Available VisIt versions are listed by their version number within the `/usr/gapps/visit/bin/visit` directory. A sample version selection is shown below. After launching, follow the on-screen directions to select a queue.  Additional details can be found in [LLNL's VisIt Documentation](https://hpc.llnl.gov/software/visualization-software/visit)
 
 ```bash
 /usr/gapps/visit/bin/visit -v 3.3.3
@@ -173,13 +173,13 @@ To create a tunnel, run one of the following ON YOUR DESKTOP machine:
 For Mac/Linux: 
 
 ```bash
-ssh -L 11111:quartz####:11111 user@quartz.llnl.gov
+ssh -L 11111:dane####:11111 user@dane.llnl.gov
 ```
 
 For Windows with Plink (PuTTY Link): 
 
 ```bash
-plink -L 11111:quartz####:11111 user@quartz.llnl.gov
+plink -L 11111:dane####:11111 user@dane.llnl.gov
 ```
 
 4.  Connect Desktop ParaView Client
