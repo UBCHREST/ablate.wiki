@@ -1,9 +1,9 @@
-# This is a parallel build for PETSC and ABLATE on Quartz (TOSS4) with gcc.
-1. ssh onto Quartz and request node and create a build_quartz.sh file
+# This is a parallel build for PETSC and ABLATE on Dane (TOSS4) with gcc.
+1. ssh onto Dane and request node and create a build_dane.sh file
   ```bash 
-  ssh -l USERNAME quartz.llnl.gov
+  ssh -l USERNAME dane.llnl.gov
 
-  nano build_quartz.sh
+  nano build_dane.sh
 
   ```
 2. copy the following content into the file
