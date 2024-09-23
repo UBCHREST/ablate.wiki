@@ -18,7 +18,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-p4est \
             --download-parmetis --download-scalapack \
-            --download-slepc --download-suitesparse --download-superlu_dist \
+            --download-slepc --download-suitesparse  \
             --download-triangle --with-slepc --download-zlib --with-libpng --download-kokkos-commit=3.7.01 --download-opencascade --download-kokkos
     
        # Follow the on screen directions to make PETSc
@@ -31,7 +31,7 @@ PETSc can be built in two primary configurations, optimized/release and debug.  
             --download-egads --download-fftw --download-hdf5 --download-metis \
             --download-ml --download-mumps --download-p4est \
             --download-parmetis --download-scalapack \
-            --download-slepc --download-suitesparse --download-superlu_dist \
+            --download-slepc --download-suitesparse \
             --download-triangle --with-slepc --download-zlib --with-libpng --download-opencascade \
             --download-kokkos-commit=3.7.01 --with-debugging=0 --download-kokkos
     
@@ -105,7 +105,7 @@ sudo apt install libblas-dev liblapack-dev
    --download-egads --download-fftw --download-hdf5 --download-metis \
    --download-ml --download-mumps --download-p4est \
    --download-parmetis --download-scalapack \
-   --download-slepc --download-suitesparse --download-superlu_dist \
+   --download-slepc --download-suitesparse  \
    --download-triangle --with-slepc --download-zlib --with-libpng \
    --download-opencascade \
    --with-blas-lib=/usr/lib/x86_64-linux-gnu/blas/libblas.a \
