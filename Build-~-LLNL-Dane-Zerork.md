@@ -17,6 +17,7 @@
 
 module load gcc/10.3.1-magic
 module load cmake mkl hdf5-parallel
+module load openmpi
 export CC=mpicc CXX=mpicxx FC=mpif90
 export CMAKE_BUILD_PARALLEL_LEVEL=36
 
