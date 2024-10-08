@@ -19,7 +19,7 @@ module load gcc/10.3.1-magic
 module load cmake mkl hdf5-parallel
 module load openmpi
 export CC=mpicc CXX=mpicxx FC=mpif90
-export CMAKE_BUILD_PARALLEL_LEVEL=36
+export CMAKE_BUILD_PARALLEL_LEVEL=112
 
 # clone petsc
 git clone https://gitlab.com/petsc/petsc.git
@@ -31,7 +31,7 @@ export PETSC_ARCH="arch-ablate-opt"
 
 # configure pets in parallel
 ./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpif90 \
-	--with-make-np=36 \
+	--with-make-np=112 \
 	--with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ \
 	--download-hdf5 \
         --with-debugging=0 --download-ctetgen --download-tetgen --download-egads \
@@ -41,7 +41,7 @@ export PETSC_ARCH="arch-ablate-opt"
         --download-kokkos-commit=3.7.01
 
 # make petsc
-make -j36  all
+make -j112  all
 
 cd ../
 
@@ -62,7 +62,7 @@ export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PAT
 mkdir ablateOpt
 cd ablateOpt
 cmake -DCMAKE_BUILD_TYPE=Release -B . -S ../ablate
-make -j36
+make -j112
 
 # For running the tests
 #export TEST_MPI_COMMAND=srun
