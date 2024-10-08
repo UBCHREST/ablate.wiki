@@ -24,6 +24,7 @@
   ```bash
   module load gcc/10.3.1-magic 
   module load cmake/3.25.2
+  module load openmpi
   ```
 3. Clone PETSc 
   ```bash
