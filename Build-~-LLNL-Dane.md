@@ -25,6 +25,8 @@
   module load gcc/10.3.1-magic 
   module load cmake/3.25.2
   module load openmpi
+
+  
   ```
 3. Clone PETSc 
   ```bash
@@ -32,11 +34,14 @@
   git clone https://gitlab.com/petsc/petsc.git
   cd petsc
   git checkout main
+
+  # git checkout 12277a386b0e01acaed97e39c60c00fae2dfcf38 #petsc commit with fluent fixes that work
+  export CMAKE_BUILD_PARALLEL_LEVEL=112
   ```
 Writing files from ablate built in /usr/workspace/ is not easy so it is recommended to build ablate and petsc at /p/lustre2/USERNAME/. This could be an issue if you are using CLion to edit your ablate directory and try to run tests that require IO.
 4. Configure/Build PETSc
   ```bash
-  ./configure PETSC_ARCH=arch-ablate-opt --with-debugging=0 --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps  --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos --with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ --download-kokkos-commit=3.7.01
+  ./configure PETSC_ARCH=arch-ablate-opt --with-debugging=0 --with-make-np=112 --download-ctetgen --download-tetgen --download-egads --download-hdf5 --download-metis --download-mumps  --download-parmetis --download-scalapack --download-slepc --download-suitesparse --download-superlu_dist --download-triangle --download-zlib --download-opencascade --with-libpng --with-64-bit-indices=1 --with-cc=mpicc --with-cxx=mpicxx  --with-fc=mpifort --download-kokkos --with-blaslapack-dir=/usr/tce/packages/mkl/mkl-2022.1.0/lib/intel64/ --download-kokkos-commit=3.7.01
 
   #Build PETSc following on screen directions
   ```  
