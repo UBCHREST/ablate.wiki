@@ -79,7 +79,7 @@ cd zero-rk
 mkdir build
 cd build
 cmake ../ -DCMAKE_INSTALL_PREFIX=../../zerork -DCMAKE_BUILD_TYPE=Release  #or with -DCMAKE_BUILD_TYPE=Debug
-make -j36 install
+make -j112 install
 cd ../../zerork
 export ZERORK_DIR=${PWD}
 cd ../
