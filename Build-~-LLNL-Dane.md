@@ -64,7 +64,8 @@ Writing files from ablate built in /usr/workspace/ is not easy so it is recommen
   export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
   export HDF5_ROOT="${PETSC_DIR}/${PETSC_ARCH}"  
   # Include the bin directory to access mpi commands
-  export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
+  # export PATH="${PETSC_DIR}/${PETSC_ARCH}/bin:$PATH"
+  export PKG_CONFIG_PATH="${PETSC_DIR}/${PETSC_ARCH}/lib/pkgconfig:$PKG_CONFIG_PATH"
 
   # make the build directory
   mkdir ablateOpt
