@@ -23,7 +23,7 @@
   * If using gcc
   ```bash
   module load gcc/10.3.1-magic 
-  module load cmake/3.25.2
+  module load cmake/3.26.3
   module load openmpi
 
   
