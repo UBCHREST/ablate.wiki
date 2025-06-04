@@ -32,6 +32,7 @@
   ```bash
   cd /usr/workspace/USERNAME
   git clone https://gitlab.com/petsc/petsc.git
+  git checkout 70dc2cbd0e2406f6d638a3fe6bb01400f0fd5fdc
   cd petsc
   git checkout main
 
