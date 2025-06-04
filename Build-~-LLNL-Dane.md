@@ -32,8 +32,8 @@
   ```bash
   cd /usr/workspace/USERNAME
   git clone https://gitlab.com/petsc/petsc.git
-  git checkout 70dc2cbd0e2406f6d638a3fe6bb01400f0fd5fdc
   cd petsc
+  git checkout 70dc2cbd0e2406f6d638a3fe6bb01400f0fd5fdc
   git checkout main
 
   # git checkout 12277a386b0e01acaed97e39c60c00fae2dfcf38 #petsc commit with fluent fixes that work
