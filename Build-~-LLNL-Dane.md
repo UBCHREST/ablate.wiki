@@ -24,9 +24,7 @@
   ```bash
   module load gcc/10.3.1-magic 
   module load cmake/3.26.3
-  module load mkl
-
-  
+  module load mkl  
   ```
 3. Clone PETSc 
   ```bash
